@@ -3,9 +3,6 @@
 
 #include "dynarray.h"
 
-// Min-heap: the smallest item is always at index 0 (the top).
-// Items are compared with the < operator.
-// The heap is stored in a DynArray, where item i has children 2i+1 and 2i+2.
 template <typename T>
 class MinHeap
 {
@@ -19,7 +16,6 @@ private:
         items[j] = temp;
     }
 
-    // Moves the item at index i down until it is smaller than its children
     void siftDown(int i)
     {
         int n = items.size();
@@ -35,7 +31,7 @@ private:
                 smallest = right;
 
             if (smallest == i)
-                break;              // already in place
+                break;
 
             swapItems(i, smallest);
             i = smallest;
@@ -53,7 +49,6 @@ public:
         return items.size();
     }
 
-    // Returns the smallest item. Check isEmpty() first.
     T top()
     {
         return items[0];
@@ -63,7 +58,6 @@ public:
     {
         items.push_back(value);
 
-        // Move the new item up while it is smaller than its parent
         int i = items.size() - 1;
         while (i > 0)
         {
@@ -75,13 +69,12 @@ public:
         }
     }
 
-    // Removes and returns the smallest item. Check isEmpty() first.
     T pop()
     {
         T result = items[0];
         int last = items.size() - 1;
 
-        items[0] = items[last];     // move the last item to the top
+        items[0] = items[last];
         items.pop_back();
 
         if (!isEmpty())
@@ -90,13 +83,10 @@ public:
         return result;
     }
 
-    // Replaces the item at index i, then restores the heap order.
-    // Used when a pending request's urgency changes.
     void changeAt(int i, T value)
     {
         items[i] = value;
 
-        // Simple approach: fix every parent from the bottom up
         int n = items.size();
         for (int k = n / 2 - 1; k >= 0; k--)
             siftDown(k);
