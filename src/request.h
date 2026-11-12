@@ -13,13 +13,13 @@ enum RequestState {
 class Request
 {
     int id;
-    int location;            // id of the Location struct
+    int location;            
     Category cat;
-    int urgency;             // 1 (low) to 5 (critical)
+    int urgency;             
     int report_time;
-    int duration;            // work steps needed
+    int duration;            
     RequestState state;
-    int assigned_robot;      // robot id, -1 when none
+    int assigned_robot;      
     public:
     Request();
     Request(int id, int loc, int cat_num, int urg, int rep_time, int dur);
@@ -31,10 +31,10 @@ class Request
     int getDuration();
     RequestState getState();
     int getAssignedRobot();
-    void setUrgency(int urg);        // for the SET_URGENCY event
-    bool changeState(int newState);  // rejects illegal moves
-    bool assign(int robotId);        // refuses anything that is not Pending
-    void release();                  // back to Pending, robot cleared
+    void setUrgency(int urg);       
+    bool changeState(int newState);  
+    bool assign(int robotId);        
+    void release();                  
 };
 
 #endif

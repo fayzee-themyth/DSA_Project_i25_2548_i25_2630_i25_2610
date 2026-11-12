@@ -18,7 +18,7 @@ int toCapNum(string s)
     else if(s == "FIRE") return CAP_FIRE;
     else if(s == "SUPPLY") return CAP_SUPPLY;
     else if(s == "SEARCH") return CAP_SEARCH;
-    return CAP_GENERAL;     // unknown word: error line goes here later
+    return CAP_GENERAL;    
 }
 int toLocType(string s)
 {
@@ -28,7 +28,15 @@ int toLocType(string s)
     else if(s == "DEPOT") return DEPOT;
     else if(s == "CHARGING") return CHARGING;
     else if(s == "COMMAND") return COMMAND;
-    return JUNCTION;     // unknown word: this is where your error line goes later
+    return JUNCTION;     
+}
+int toCatNum(string s)
+{
+    if(s == "MEDICAL") return CAT_MEDICAL;
+    else if(s == "FIRE") return CAT_FIRE;
+    else if(s == "SUPPLY") return CAT_SUPPLY;
+    else if(s == "SEARCH") return CAT_SEARCH;
+    return CAT_GENERAL;     
 }
 
 void Paramparser(stringstream &ss)
@@ -83,7 +91,7 @@ void locationparser(ifstream &file, int num)
     }
 }
 
-// id location_a location_b cost status
+
 void connectionparser(ifstream &file, int num)
 {
     for(int i = 0; i < num; i++)
@@ -104,7 +112,7 @@ void connectionparser(ifstream &file, int num)
         }
         ss >> loc_a >> loc_b >> cost >> status;
         int id1=stoi(id);
-        bool stat=false;                 // Connection's last parameter is "blocked"
+        bool stat=false;              
         if(status=="BLOCKED")
         stat=true;
         Connection C1= Connection(id1,stoi(loc_a),stoi(loc_b),stoi(cost),stat);
@@ -113,7 +121,6 @@ void connectionparser(ifstream &file, int num)
 }
 
 
-// id start_location capability max_battery initial_battery
 void robotparser(ifstream &file, int num)
 {
     for(int i = 0; i < num; i++)
@@ -137,9 +144,9 @@ void robotparser(ifstream &file, int num)
         int capnum=toCapNum(cap);
         Robot R1= Robot(idint,stoi(st_loc),stoi(initbat),stoi(max_batt),capnum,capnum,true,false,false,false,false);
         robvec.push_back(R1);
-        // st_loc is read but not stored: Robot has no location field yet
+
     }
-}// id report_time location category urgency duration_steps
+}
 void requestparser(ifstream &file, int num)
 {
     for(int i = 0; i < num; i++)
@@ -159,13 +166,13 @@ void requestparser(ifstream &file, int num)
             return;
         }
         ss >> time >> loc >> cat >> urgency >> duration;
-        // store: stoi(id), stoi(time), stoi(loc), cat, stoi(urgency), stoi(duration)
-        // (waiting for the Request class)
-        Request R1=Request(stoi(id),stoi(loc),stoi(cat),stoi(urgency),stoi(time),stoi(duration));
+       Request R1=Request(stoi(id),stoi(loc),toCatNum(cat),stoi(urgency),stoi(time),stoi(duration));
+        reqvec.push_back(R1);    
     }
 }
 
-// time EVENTTYPE arg1 [arg2]     (arg2 only for SET_URGENCY)
+
+
 void eventparser(ifstream &file, int num)
 {
     for(int i = 0; i < num; i++)

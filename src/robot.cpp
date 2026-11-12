@@ -54,19 +54,18 @@ Robot::Robot(int id,int st_loc,int batt,int max, int cat_num,int cap_num, bool A
     {
         if(c1==(Category)1)
             return true;
-        else if(int(c1)==int(cat))
-            return true;
+        if(cap==CAP_GENERAL) return true;
+        else if(int(c1)==int(cat)) return true;
         return false;
-    }
+        }
     void Robot::drainBattery(int a)
     {
-        int drainage=(a>this->battery_level)?a:this->battery_level;
-        this->battery_level-=drainage;
+        int drainage=(a>this->battery_level)?this->battery_level:a;        this->battery_level-=drainage;
     }
     void Robot::recharge(int a)
     {
         int new1=this->battery_level+a;
-        this->battery_level=min(100,new1);
+        this->battery_level=(new1>max_level)?max_level:new1;
     }
     bool Robot::state (int a)
     {
@@ -135,7 +134,6 @@ Robot::Robot(int id,int st_loc,int batt,int max, int cat_num,int cap_num, bool A
         
         default:
         cout<<"Wrong Input maybe!!"<<endl;
-            break;
             return false;
         }
 
