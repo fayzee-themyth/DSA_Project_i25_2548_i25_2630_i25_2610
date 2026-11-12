@@ -1,59 +1,56 @@
 #include"loader.h"
 #include"type.h"
 
-
+//TO BE DONE IS THE ORDER BOOLS !!!!!!!
 bool loadScenario(const char* filename)
 {
     ifstream file(filename);
+    if(!file) return false;
     string line;
     while(getline(file,line))
-    { 
-        string key1="def",num;
+    {
+        string key1="", num="";
         int numint;
         stringstream ss(line);
-        getline(ss,key1,' ');
-        if(key1 =="def"|| key1=="#")
-        continue;
-        else if(key1=="PARAM")
+        ss >> key1;
+        if(key1 == "" || key1[0] == '#')
+            continue;
+        else if(key1 == "END")
+            break;
+        else if(key1 == "PARAM")
         {
             Paramparser(ss);
-            
         }
-        else if(key1=="LOCATIONS")
+        else if(key1 == "LOCATIONS")
         {
-            getline(ss,num,' ');
+            ss >> num;
             numint = stoi(num);
-            locparser(file,numint);
-            
+            locationparser(file,numint);
         }
-        else if(key1=="CONNECTIONS")
+        else if(key1 == "CONNECTIONS")
         {
-            getline(ss,num,' ');
+            ss >> num;
             numint = stoi(num);
             connectionparser(file,numint);
-            
         }
-        else if(key1=="ROBOTS")
+        else if(key1 == "ROBOTS")
         {
-            getline(ss,num,' ');
+            ss >> num;
             numint = stoi(num);
             robotparser(file,numint);
-            
         }
-        else if(key1=="REQUESTS")
+        else if(key1 == "REQUESTS")
         {
-            getline(ss,num,' ');
+            ss >> num;
             numint = stoi(num);
             requestparser(file,numint);
-            
         }
-        else if(key1=="EVENTS")
+        else if(key1 == "EVENTS")
         {
-            getline(ss,num,' ');
+            ss >> num;
             numint = stoi(num);
             eventparser(file,numint);
-    
         }
-
     }
+    return true;
 }
