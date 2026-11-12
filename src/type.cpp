@@ -1,5 +1,6 @@
 #include "type.h"
 #include "robot.h"
+#include "request.h"
 #include "environment.h"
 using namespace std;
 
@@ -8,6 +9,7 @@ DynArray<Location> locvec;
 DynArray<Robot> robvec;
 DynArray<Connection> convec;
 DynArray<Event> Eventvec;
+DynArray<Request> reqvec;
 int max_steps = 0, speed = 0, battery_per_cost_unit = 0, battery_per_work_step = 0, recharge_per_step = 0;
 int toCapNum(string s)
 {
@@ -159,6 +161,7 @@ void requestparser(ifstream &file, int num)
         ss >> time >> loc >> cat >> urgency >> duration;
         // store: stoi(id), stoi(time), stoi(loc), cat, stoi(urgency), stoi(duration)
         // (waiting for the Request class)
+        Request R1=Request(stoi(id),stoi(loc),stoi(cat),stoi(urgency),stoi(time),stoi(duration));
     }
 }
 
