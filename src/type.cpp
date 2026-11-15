@@ -5,12 +5,12 @@
 using namespace std;
 
 
-DynArray<Location> locvec;
-DynArray<Robot> robvec;
-DynArray<Connection> convec;
-DynArray<Event> Eventvec;
-DynArray<Request> reqvec;
-int max_steps = 0, speed = 0, battery_per_cost_unit = 0, battery_per_work_step = 0, recharge_per_step = 0;
+extern DynArray<Location> locvec;
+extern DynArray<Robot> robvec;
+extern DynArray<Connection> convec;
+extern DynArray<Event> Eventvec;
+extern DynArray<Request> reqvec;
+extern int max_steps = 0, speed = 0, battery_per_cost_unit = 0, battery_per_work_step = 0, recharge_per_step = 0;
 int toCapNum(string s)
 {
     if(s == "GENERAL") return CAP_GENERAL;
@@ -22,24 +22,34 @@ int toCapNum(string s)
 }
 int toLocType(string s)
 {
-    if(s == "JUNCTION") return JUNCTION;
-    else if(s == "BUILDING") return BUILDING;
-    else if(s == "HOSPITAL") return HOSPITAL;
-    else if(s == "DEPOT") return DEPOT;
-    else if(s == "CHARGING") return CHARGING;
-    else if(s == "COMMAND") return COMMAND;
+    if(s == "JUNCTION") 
+    return JUNCTION;
+    else if(s == "BUILDING") 
+    return BUILDING;
+    else if(s == "HOSPITAL") 
+    return HOSPITAL;
+    else if(s == "DEPOT") 
+    return DEPOT;
+    else if(s == "CHARGING") 
+    return CHARGING;
+    else if(s == "COMMAND") 
+    return COMMAND;
     return JUNCTION;     
 }
 int toCatNum(string s)
 {
-    if(s == "MEDICAL") return CAT_MEDICAL;
-    else if(s == "FIRE") return CAT_FIRE;
-    else if(s == "SUPPLY") return CAT_SUPPLY;
-    else if(s == "SEARCH") return CAT_SEARCH;
+    if(s == "MEDICAL") 
+    return CAT_MEDICAL;
+    else if(s == "FIRE")
+    return CAT_FIRE;
+    else if(s == "SUPPLY") 
+    return CAT_SUPPLY;
+    else if(s == "SEARCH") 
+    return CAT_SEARCH;
     return CAT_GENERAL;     
 }
 
-void Paramparser(stringstream &ss)
+bool Paramparser(stringstream &ss)
 {
     string type = "", val = "";
     ss >> type >> val;
@@ -63,15 +73,21 @@ void Paramparser(stringstream &ss)
     {
         recharge_per_step = stoi(val);
     }
-    return;
+    else
+    {
+        cout<<"Unknown PARAM key was present in the file"<<endl;
+        return false;
+    }
+    return true;
 }
 
-void locationparser(ifstream &file, int num)
+bool locationparser(ifstream &file, int num)
 {
     for(int i = 0; i < num; i++)
     {
         string line;
-        if(!getline(file, line)) return;
+        if(!getline(file, line))
+         return false;
         stringstream ss(line);
         string id, name, type;
         ss >> id;
@@ -85,19 +101,37 @@ void locationparser(ifstream &file, int num)
             return;
         }
         ss >> name >> type;
-        int idint=stoi(id);
+        int idint;
+        try {
+        idint = std::stoi(id);
+        }
+        catch (const std::invalid_argument& e) {
+        std::cerr << "Invalid input: Not a valid number (" << e.what() << ")\n";
+        return false;
+        }
+        catch (const std::out_of_range& e) {
+        std::cerr << "Out of range: Number is too large for an int (" << e.what() << ")\n";
+        return false;    
+        }
+        catch (const std::exception& e) {
+        std::cerr << "Unexpected error: " << e.what() << '\n';
+        return false;
+        }
+
         Location L1(idint,name,LocType(toLocType(type)));
         locvec.push_back(L1);
+        return true;
     }
 }
 
 
-void connectionparser(ifstream &file, int num)
+bool connectionparser(ifstream &file, int num)
 {
     for(int i = 0; i < num; i++)
     {
         string line;
-        if(!getline(file, line)) return;
+        if(!getline(file, line))
+         return false;
         stringstream ss(line);
         string id, loc_a, loc_b, cost, status;
         ss >> id;
@@ -108,25 +142,43 @@ void connectionparser(ifstream &file, int num)
         }
         else if(stoi(id) != i + 1)
         {
-            return;
+            return false;;
         }
         ss >> loc_a >> loc_b >> cost >> status;
-        int id1=stoi(id);
+        int id1;
+        try {
+        id1 = std::stoi(id);
+        }
+        catch (const std::invalid_argument& e) {
+        std::cerr << "Invalid input: Not a valid number (" << e.what() << ")\n";
+        return false;
+        }
+        catch (const std::out_of_range& e) {
+        std::cerr << "Out of range: Number is too large for an int (" << e.what() << ")\n";
+        return false;    
+        }
+        catch (const std::exception& e) {
+        std::cerr << "Unexpected error: " << e.what() << '\n';
+        return false;
+        }
+
         bool stat=false;              
         if(status=="BLOCKED")
         stat=true;
         Connection C1= Connection(id1,stoi(loc_a),stoi(loc_b),stoi(cost),stat);
         convec.push_back(C1);
+        return true;
     }
 }
 
 
-void robotparser(ifstream &file, int num)
+bool robotparser(ifstream &file, int num)
 {
     for(int i = 0; i < num; i++)
     {
         string line;
-        if(!getline(file, line)) return;
+        if(!getline(file, line)) 
+        return false;
         stringstream ss(line);
         string id, st_loc, cap, max_batt, initbat;
         ss >> id;
@@ -140,19 +192,37 @@ void robotparser(ifstream &file, int num)
             return;
         }
         ss >> st_loc >> cap >> max_batt >> initbat;
-        int idint=stoi(id);
+        int idint;
+        try {
+        idint = std::stoi(id);
+        }
+        catch (const std::invalid_argument& e) {
+        std::cerr << "Invalid input: Not a valid number (" << e.what() << ")\n";
+        return false;
+        }
+        catch (const std::out_of_range& e) {
+        std::cerr << "Out of range: Number is too large for an int (" << e.what() << ")\n";
+        return false;    
+        }
+        catch (const std::exception& e) {
+        std::cerr << "Unexpected error: " << e.what() << '\n';
+        return false;
+        }
+
         int capnum=toCapNum(cap);
-        Robot R1= Robot(idint,stoi(st_loc),stoi(initbat),stoi(max_batt),capnum,capnum,true,false,false,false,false);
+        Robot R1= Robot(idint,stoi(st_loc),stoi(initbat),stoi(max_batt),capnum,capnum,true,false,false,false,false,false);
         robvec.push_back(R1);
+        return true;
 
     }
 }
-void requestparser(ifstream &file, int num)
+bool requestparser(ifstream &file, int num)
 {
     for(int i = 0; i < num; i++)
     {
         string line;
-        if(!getline(file, line)) return;
+        if(!getline(file, line)) 
+        return false;
         stringstream ss(line);
         string id, time, loc, cat, urgency, duration;
         ss >> id;
@@ -166,19 +236,42 @@ void requestparser(ifstream &file, int num)
             return;
         }
         ss >> time >> loc >> cat >> urgency >> duration;
-       Request R1=Request(stoi(id),stoi(loc),toCatNum(cat),stoi(urgency),stoi(time),stoi(duration));
-        reqvec.push_back(R1);    
+        int idint,loc1,urg1,dur1,time1;
+        try {
+        idint = std::stoi(id);
+        loc1 = std::stoi(loc);
+        urg1 = std::stoi(urgency);
+        dur1 = std::stoi(duration);
+        time1 = std::stoi(duration);
+        }
+        catch (const std::invalid_argument& e) {
+        std::cerr << "Invalid input: Not a valid number (" << e.what() << ")\n";
+        return false;
+        }
+        catch (const std::out_of_range& e) {
+        std::cerr << "Out of range: Number is too large for an int (" << e.what() << ")\n";
+        return false;    
+        }
+        catch (const std::exception& e) {
+        std::cerr << "Unexpected error: " << e.what() << '\n';
+        return false;
+        }
+
+       Request R1=Request(idint,loc1,toCatNum(cat),urg1,time1,dur1);
+        reqvec.push_back(R1);
+        return true;    
     }
 }
 
 
 
-void eventparser(ifstream &file, int num)
+bool eventparser(ifstream &file, int num)
 {
     for(int i = 0; i < num; i++)
     {
         string line;
-        if(!getline(file, line)) return;
+        if(!getline(file, line)) 
+        return false;
         stringstream ss(line);
         string time, type, arg1, arg2;
         int timeint, arg1int, arg2int = -1;
@@ -190,8 +283,24 @@ void eventparser(ifstream &file, int num)
             continue;
         }
         ss >> type >> arg1;
-        timeint = stoi(time);
-        arg1int = stoi(arg1);
+        int idint;
+        try {
+            timeint = stoi(time);
+            arg1int = stoi(arg1);
+        }
+        catch (const std::invalid_argument& e) {
+        std::cerr << "Invalid input: Not a valid number (" << e.what() << ")\n";
+        return false;
+        }
+        catch (const std::out_of_range& e) {
+        std::cerr << "Out of range: Number is too large for an int (" << e.what() << ")\n";
+        return false;    
+        }
+        catch (const std::exception& e) {
+        std::cerr << "Unexpected error: " << e.what() << '\n';
+        return false;
+        }
+
         if(type == "BLOCK" || type == "UNBLOCK")                 // arg1 = connection id
         {
             if(type == "BLOCK") et = EV_BLOCK;
@@ -216,5 +325,6 @@ void eventparser(ifstream &file, int num)
         }
         Event E1= Event(timeint,(EventType)et,arg1int,arg2int);
         Eventvec.push_back(E1);
+        return true;
     }
 }

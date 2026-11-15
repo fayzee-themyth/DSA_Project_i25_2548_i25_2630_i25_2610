@@ -1,6 +1,7 @@
 #ifndef ROBOT_H
 #define ROBOT_H
 #include <iostream>
+#include <string>
 
 using namespace std;
 enum Capability {
@@ -32,9 +33,10 @@ class Robot
     bool Performing;
     bool Returning;
     bool Recharging;
+    bool unavailable;
     public:
     Robot();
-    Robot(int id,int str_loc,int batt,int max, int cat_num,int cap_num, bool Aval, bool Trav, bool Perf, bool Ret, bool Rec);
+    Robot(int id,int str_loc,int batt,int max, int cat_num,int cap_num, bool Aval, bool Trav, bool Perf, bool Ret, bool Rec,bool unv);
     int getID();
     int getbatterlevel();
     Category getCat();

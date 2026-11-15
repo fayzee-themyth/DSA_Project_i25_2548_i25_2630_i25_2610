@@ -1,6 +1,38 @@
 #include "robot.h"
+Robot::Robot()
+{
+    this->id=-1;
+    this->start_location=-1;
+    this->current_location=-1;
+    this->battery_level=0;
+    this->max_level=0;
+    this->cat=CAT_GENERAL;
+    this->cap=CAP_GENERAL;
+    this->Available=true;
+    this->Travelling=false;
+    this->Performing=false;
+    this->Returning=false;
+    this->Recharging=false;
+    this->unavailable=false;
+}
 
-Robot::Robot(int id,int st_loc,int batt,int max, int cat_num,int cap_num, bool Aval, bool Trav, bool Perf, bool Ret, bool Rec)
+void Robot::moveTo(int loc)
+{
+    this->current_location=loc;
+}
+
+void Robot::print()
+{
+    string st="";
+    if(Available) st="Available";
+    else if(Travelling) st="Travelling";
+    else if(Performing) st="Performing";
+    else if(Returning) st="Returning";
+    else if(Recharging) st="Recharging";
+    else if(unavailable) st="Unavailable";
+    cout<<"Robot "<<id<<" | location "<<current_location<<" | battery "<<battery_level<<"/"<<max_level<<" | "<<st<<endl;
+}
+Robot::Robot(int id,int st_loc,int batt,int max, int cat_num,int cap_num, bool Aval, bool Trav, bool Perf, bool Ret, bool Rec, bool unv)
 {
     this->id=id;
     this->start_location=st_loc;
@@ -14,6 +46,7 @@ Robot::Robot(int id,int st_loc,int batt,int max, int cat_num,int cap_num, bool A
     this->Performing=Perf;
     this->Returning=Ret;
     this->Recharging=Rec;
+    this->unavailable=unv;
     
 }
     int Robot::getID()
@@ -52,10 +85,8 @@ Robot::Robot(int id,int st_loc,int batt,int max, int cat_num,int cap_num, bool A
     }
     bool Robot::canServe(Category c1)
     {
-        if(c1==(Category)1)
-            return true;
         if(cap==CAP_GENERAL) return true;
-        else if(int(c1)==int(cat)) return true;
+        else if(int(c1)==int(cap)) return true;
         return false;
         }
     void Robot::drainBattery(int a)
@@ -72,13 +103,14 @@ Robot::Robot(int id,int st_loc,int batt,int max, int cat_num,int cap_num, bool A
         switch ((a))
         {
         case 1:
-            if(this->Recharging||this->Returning||this->Performing||this->Travelling)
+            if(this->Recharging|| this->unavailable||this->Returning||this->Performing||this->Travelling)
             {
                 this->Available=true;
                 this->Recharging=false;
                 this->Returning=false;
                 this->Travelling=false;
                 this->Performing=false;
+                this->unavailable=false;
                 return true;
             }
             return false;
@@ -91,6 +123,7 @@ Robot::Robot(int id,int st_loc,int batt,int max, int cat_num,int cap_num, bool A
                 this->Returning=false;
                 this->Travelling=true;
                 this->Performing=false;
+                this->unavailable=false;
                 return true;
             }
             return false;
@@ -103,18 +136,20 @@ Robot::Robot(int id,int st_loc,int batt,int max, int cat_num,int cap_num, bool A
                 this->Returning=false;
                 this->Travelling=false;
                 this->Performing=true;
+                this->unavailable=false;
                 return true;
             }
             return false;
             break;
         case 4:
-            if(this->Performing)
+            if(this->Performing|| this->Recharging)
             {
                 this->Available=false;
                 this->Recharging=false;
                 this->Returning=true;
                 this->Travelling=false;
                 this->Performing=false;
+                this->unavailable=false;
                 return true;
             }
             return false;
@@ -127,9 +162,21 @@ Robot::Robot(int id,int st_loc,int batt,int max, int cat_num,int cap_num, bool A
                 this->Returning=false;
                 this->Travelling=false;
                 this->Performing=false;
+                this->unavailable=false;
                 return true;
             }
             return false;
+            break;
+        case 6:
+                this->Available=false;
+                this->Recharging=false;
+                this->Returning=false;
+                this->Travelling=false;
+                this->Performing=false;
+                this->unavailable=true;
+                return true;
+            
+ 
             break;
         
         default:

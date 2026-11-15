@@ -1,15 +1,17 @@
+#ifndef TYPE_H 
+#define TYPE_H
 #include<iostream>
 #include<sstream>
 #include<fstream>
 #include<string>
 using namespace std;
 
-void robotparser(ifstream &file,int num);
-void locparser(ifstream &file,int num);
-void connectionparser(ifstream &file,int num);
-void Paramparser(stringstream &line);
-void requestparser(ifstream &file, int num);
-void eventparser(ifstream &file, int num);
+bool robotparser(ifstream &file,int num);
+bool locationparser(ifstream &file,int num);
+bool connectionparser(ifstream &file,int num);
+bool Paramparser(stringstream &line);
+bool requestparser(ifstream &file, int num);
+bool eventparser(ifstream &file, int num);
 enum LocType {
     JUNCTION, 
     BUILDING, 
@@ -51,3 +53,4 @@ struct Event
         arg2 = a2;
     }
 };
+#endif

@@ -4,3 +4,4 @@
 #include<string>
 using namespace std;
 bool loadScenario(const char* filename);
+void orderissue(string);
