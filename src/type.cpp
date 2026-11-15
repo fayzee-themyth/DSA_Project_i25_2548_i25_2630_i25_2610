@@ -5,12 +5,12 @@
 using namespace std;
 
 
-extern DynArray<Location> locvec;
-extern DynArray<Robot> robvec;
-extern DynArray<Connection> convec;
-extern DynArray<Event> Eventvec;
-extern DynArray<Request> reqvec;
-extern int max_steps = 0, speed = 0, battery_per_cost_unit = 0, battery_per_work_step = 0, recharge_per_step = 0;
+DynArray<Location> locvec;
+DynArray<Robot> robvec;
+DynArray<Connection> convec;
+DynArray<Event> Eventvec;
+DynArray<Request> reqvec;
+int max_steps = 0, speed = 0, battery_per_cost_unit = 0, battery_per_work_step = 0, recharge_per_step = 0;
 int toCapNum(string s)
 {
     if(s == "GENERAL") return CAP_GENERAL;
@@ -98,7 +98,7 @@ bool locationparser(ifstream &file, int num)
         }
         else if(stoi(id) != i + 1)
         {
-            return;
+            return false;
         }
         ss >> name >> type;
         int idint;
@@ -120,8 +120,8 @@ bool locationparser(ifstream &file, int num)
 
         Location L1(idint,name,LocType(toLocType(type)));
         locvec.push_back(L1);
-        return true;
     }
+    return true;
 }
 
 
@@ -142,7 +142,7 @@ bool connectionparser(ifstream &file, int num)
         }
         else if(stoi(id) != i + 1)
         {
-            return false;;
+            return false;
         }
         ss >> loc_a >> loc_b >> cost >> status;
         int id1;
@@ -167,8 +167,8 @@ bool connectionparser(ifstream &file, int num)
         stat=true;
         Connection C1= Connection(id1,stoi(loc_a),stoi(loc_b),stoi(cost),stat);
         convec.push_back(C1);
-        return true;
     }
+    return true;
 }
 
 
@@ -189,7 +189,7 @@ bool robotparser(ifstream &file, int num)
         }
         else if(stoi(id) != i + 1)
         {
-            return;
+            return false;
         }
         ss >> st_loc >> cap >> max_batt >> initbat;
         int idint;
@@ -212,9 +212,9 @@ bool robotparser(ifstream &file, int num)
         int capnum=toCapNum(cap);
         Robot R1= Robot(idint,stoi(st_loc),stoi(initbat),stoi(max_batt),capnum,capnum,true,false,false,false,false,false);
         robvec.push_back(R1);
-        return true;
-
+        
     }
+    return true;
 }
 bool requestparser(ifstream &file, int num)
 {
@@ -233,7 +233,7 @@ bool requestparser(ifstream &file, int num)
         }
         else if(stoi(id) != i + 1)
         {
-            return;
+            return false;
         }
         ss >> time >> loc >> cat >> urgency >> duration;
         int idint,loc1,urg1,dur1,time1;
@@ -242,7 +242,7 @@ bool requestparser(ifstream &file, int num)
         loc1 = std::stoi(loc);
         urg1 = std::stoi(urgency);
         dur1 = std::stoi(duration);
-        time1 = std::stoi(duration);
+        time1 = std::stoi(time);
         }
         catch (const std::invalid_argument& e) {
         std::cerr << "Invalid input: Not a valid number (" << e.what() << ")\n";
@@ -259,8 +259,8 @@ bool requestparser(ifstream &file, int num)
 
        Request R1=Request(idint,loc1,toCatNum(cat),urg1,time1,dur1);
         reqvec.push_back(R1);
-        return true;    
     }
+    return true;    
 }
 
 
@@ -325,6 +325,6 @@ bool eventparser(ifstream &file, int num)
         }
         Event E1= Event(timeint,(EventType)et,arg1int,arg2int);
         Eventvec.push_back(E1);
-        return true;
     }
+    return true;
 }

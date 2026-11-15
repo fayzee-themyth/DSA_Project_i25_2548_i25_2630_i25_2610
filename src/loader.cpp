@@ -24,7 +24,7 @@ bool loadScenario(const char* filename)
             break;
         else if(key1 == "PARAM")
         {
-            if(paramb==false&&locatb==false&&connecb==false&&rob==false&&reqb==false&&evenb==false)
+            if(locatb==false&&connecb==false&&rob==false&&reqb==false&&evenb==false)
             {
                 if(!Paramparser(ss))
                 return false;

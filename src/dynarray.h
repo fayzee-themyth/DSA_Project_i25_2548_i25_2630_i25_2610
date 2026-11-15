@@ -55,5 +55,18 @@ public:
         return count;
     }
 };
-
+DynArray(const DynArray& o)
+{
+    capacity = o.capacity; count = o.count; data = new T[capacity];
+    for (int i = 0; i < count; i++) data[i] = o.data[i];
+}
+DynArray& operator=(const DynArray& o)
+{
+    if (this != &o) {
+        delete[] data;
+        capacity = o.capacity; count = o.count; data = new T[capacity];
+        for (int i = 0; i < count; i++) data[i] = o.data[i];
+    }
+    return *this;
+}
 #endif
