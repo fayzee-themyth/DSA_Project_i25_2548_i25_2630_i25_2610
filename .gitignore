@@ -1,0 +1,4 @@
+*.exe
+*.o
+probe*.cpp
+tests/log_test.txt
