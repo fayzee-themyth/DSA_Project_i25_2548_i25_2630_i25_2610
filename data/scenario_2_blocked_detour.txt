@@ -1,0 +1,41 @@
+# SCENARIO 2 | Difficulty: Low
+# Change: Introduces an initially blocked road that forces the routing algorithm to find a slightly longer detour, plus basic event processing.
+SCENARIO test_blocked_detour
+
+PARAM max_steps 100
+PARAM speed 1
+PARAM battery_per_cost_unit 1
+PARAM battery_per_work_step 2
+PARAM recharge_per_step 5
+
+LOCATIONS 6
+1 Junction_A JUNCTION
+2 Hospital_A HOSPITAL
+3 Building_A BUILDING
+4 Charging_A CHARGING
+5 Command_A COMMAND
+6 Depot_A DEPOT
+
+CONNECTIONS 7
+1 1 2 5 OPEN
+2 2 3 2 BLOCKED
+3 3 4 4 OPEN
+4 4 5 3 OPEN
+5 1 5 10 OPEN
+6 2 6 3 OPEN
+7 6 3 4 OPEN
+
+ROBOTS 2
+1 2 MEDICAL 100 100
+2 5 GENERAL 100 100
+
+REQUESTS 3
+1 0 3 MEDICAL 3 5
+2 5 4 SEARCH 2 4
+3 10 1 FIRE 4 2
+
+EVENTS 2
+15 UNBLOCK 2
+20 BLOCK 6
+
+END

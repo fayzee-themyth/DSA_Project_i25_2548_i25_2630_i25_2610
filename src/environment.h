@@ -10,7 +10,7 @@ struct Location
 {
     int id;
     string name;
-    LocType type;
+    int type;
     bool stationUp;          // only matters when type is CHARGING
     DynArray<int> edges;     // ids of the connections touching this location
 
@@ -18,10 +18,10 @@ struct Location
     {
         id = -1;
         name = "";
-        type = (LocType)JUNCTION;
+        type = JUNCTION;
         stationUp = true;
     }
-    Location(int i, string n, LocType t)
+    Location(int i, string n, int t)
     {
         id = i;
         name = n;

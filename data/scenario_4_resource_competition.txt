@@ -1,0 +1,53 @@
+# SCENARIO 4 | Difficulty: Medium-High
+# Change: Multiple identical requests drop at time 0, but there aren't enough robots. This rigorously tests your deterministic tie-breaking (by urgency, ID, and path cost).
+SCENARIO test_competition
+
+PARAM max_steps 200
+PARAM speed 1
+PARAM battery_per_cost_unit 1
+PARAM battery_per_work_step 2
+PARAM recharge_per_step 5
+
+LOCATIONS 10
+1 Command_1 COMMAND
+2 Charging_1 CHARGING
+3 Junction_1 JUNCTION
+4 Junction_2 JUNCTION
+5 Building_1 BUILDING
+6 Building_2 BUILDING
+7 Building_3 BUILDING
+8 Building_4 BUILDING
+9 Hospital_1 HOSPITAL
+10 Hospital_2 HOSPITAL
+
+CONNECTIONS 12
+1 1 2 2 OPEN
+2 2 3 4 OPEN
+3 3 4 3 OPEN
+4 4 5 5 OPEN
+5 5 6 2 OPEN
+6 6 7 4 OPEN
+7 7 8 3 OPEN
+8 8 9 2 OPEN
+9 9 10 5 OPEN
+10 3 8 10 OPEN
+11 4 7 8 OPEN
+12 1 10 15 OPEN
+
+ROBOTS 3
+1 1 MEDICAL 100 100
+2 2 MEDICAL 100 100
+3 9 MEDICAL 100 100
+
+REQUESTS 5
+1 0 5 MEDICAL 4 5
+2 0 6 MEDICAL 4 5
+3 0 7 MEDICAL 2 5
+4 0 4 MEDICAL 5 5
+5 0 8 MEDICAL 5 5
+
+EVENTS 2
+30 ROBOT_OFFLINE 2
+60 ROBOT_ONLINE 2
+
+END

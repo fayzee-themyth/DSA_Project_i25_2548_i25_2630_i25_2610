@@ -1,0 +1,36 @@
+# SCENARIO 1 | Difficulty: Very Low
+# Change: A tiny, perfectly connected 5-node graph with zero blocked roads to test basic parsing and shortest path.
+SCENARIO test_happy_path
+
+PARAM max_steps 100
+PARAM speed 1
+PARAM battery_per_cost_unit 1
+PARAM battery_per_work_step 2
+PARAM recharge_per_step 5
+
+LOCATIONS 5
+1 Junction_A JUNCTION
+2 Hospital_A HOSPITAL
+3 Building_A BUILDING
+4 Charging_A CHARGING
+5 Command_A COMMAND
+
+CONNECTIONS 5
+1 1 2 5 OPEN
+2 2 3 2 OPEN
+3 3 4 4 OPEN
+4 4 5 3 OPEN
+5 1 5 10 OPEN
+
+ROBOTS 2
+1 2 MEDICAL 100 100
+2 5 GENERAL 100 100
+
+REQUESTS 3
+1 0 3 MEDICAL 3 5
+2 5 4 SEARCH 2 4
+3 10 1 FIRE 4 2
+
+EVENTS 0
+
+END

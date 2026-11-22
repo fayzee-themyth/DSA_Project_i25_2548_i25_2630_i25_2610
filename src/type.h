@@ -11,12 +11,12 @@
 using namespace std;
 
 //  parser declarations
-void robotparser(ifstream &file, int num);
-void locationparser(ifstream &file, int num);
-void connectionparser(ifstream &file, int num);
-void Paramparser(stringstream &line);
-void requestparser(ifstream &file, int num);
-void eventparser(ifstream &file, int num);
+bool robotparser(ifstream &file, int num);
+bool locationparser(ifstream &file, int num);
+bool connectionparser(ifstream &file, int num);
+bool Paramparser(stringstream &line);
+bool requestparser(ifstream &file, int num);
+bool eventparser(ifstream &file, int num);
 
 //  location types
 const int JUNCTION = 0;
