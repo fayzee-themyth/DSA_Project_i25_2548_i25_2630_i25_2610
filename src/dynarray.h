@@ -22,7 +22,6 @@ public:
         delete[] data;
     }
 
-    // Deep copy constructor (rule of three) — INSIDE the class
     DynArray(const DynArray& o)
     {
         capacity = o.capacity;
@@ -32,17 +31,16 @@ public:
             data[i] = o.data[i];
     }
 
-    // Deep copy assignment 
     DynArray& operator=(const DynArray& o)
     {
-        if (this == &o) return *this;   // 1. self-assignment guard: a = a must not delete its own data
-        delete[] data;                  // 2. free OUR old buffer
-        capacity = o.capacity;          // 3. copy the other's layout
+        if (this == &o) return *this;
+        delete[] data;
+        capacity = o.capacity;
         count = o.count;
-        data = new T[capacity];         // 4. fresh memory — this is what kills the double-free
+        data = new T[capacity];
         for (int i = 0; i < count; i++)
             data[i] = o.data[i];
-        return *this;                   // 5. enables chained a = b = c
+        return *this;
     }
 
     void push_back(T value)
@@ -72,10 +70,15 @@ public:
         return data[i];
     }
 
-    int size()
+    const T& operator[](int i) const
+    {
+        return data[i];
+    }
+
+    int size() const
     {
         return count;
     }
-};   
+};
 
 #endif
