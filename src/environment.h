@@ -10,7 +10,7 @@ struct Location
 {
     int id;
     string name;
-    int type;                // one of the location type constants in type.h
+    int type;
     bool stationUp;          // only matters when type is CHARGING
     DynArray<int> edges;     // ids of the connections touching this location
 

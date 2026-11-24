@@ -1,0 +1,44 @@
+# SCENARIO 3 | Difficulty: Medium
+# Change: One location (Node 8) is completely cut off from the rest of the map. A request spawns there, forcing the system to handle an "Unreachable / No Route" case.
+SCENARIO test_isolated_node
+
+PARAM max_steps 150
+PARAM speed 1
+PARAM battery_per_cost_unit 1
+PARAM battery_per_work_step 2
+PARAM recharge_per_step 5
+
+LOCATIONS 8
+1 Junction_1 JUNCTION
+2 Junction_2 JUNCTION
+3 Hospital_1 HOSPITAL
+4 Depot_1 DEPOT
+5 Charging_1 CHARGING
+6 Building_1 BUILDING
+7 Building_2 BUILDING
+8 Building_Isolated BUILDING
+
+CONNECTIONS 8
+1 1 2 4 OPEN
+2 2 3 3 OPEN
+3 3 4 5 OPEN
+4 4 5 2 OPEN
+5 5 6 6 OPEN
+6 6 7 2 OPEN
+7 7 8 5 BLOCKED
+8 5 8 8 BLOCKED
+
+ROBOTS 2
+1 3 MEDICAL 100 100
+2 5 GENERAL 100 100
+
+REQUESTS 4
+1 0 6 MEDICAL 2 4
+2 5 2 SUPPLY 3 5
+3 10 8 FIRE 5 5
+4 20 1 SEARCH 1 3
+
+EVENTS 1
+50 UNBLOCK 7
+
+END
