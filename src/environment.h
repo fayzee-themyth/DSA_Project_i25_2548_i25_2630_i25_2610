@@ -10,7 +10,7 @@ struct Location
 {
     int id;
     string name;
-    LocType type;
+    int type;                // one of the location type constants in type.h
     bool stationUp;          // only matters when type is CHARGING
     DynArray<int> edges;     // ids of the connections touching this location
 
@@ -18,10 +18,10 @@ struct Location
     {
         id = -1;
         name = "";
-        type = (LocType)JUNCTION;
+        type = JUNCTION;
         stationUp = true;
     }
-    Location(int i, string n, LocType t)
+    Location(int i, string n, int t)
     {
         id = i;
         name = n;
@@ -63,7 +63,7 @@ struct Connection
 //   - dist/prev are indexed BY LOCATION ID: size n+1, slot 0 unused.
 //   - Roads are UNDIRECTED.
 // =====================================================================
-const int INF = 1000000000;  // unreachable; so INF + edge cost never overflows int (consider it +ve infinity)
+const int INF = 1000000000;  // unreachable; so INF + edge cost never overflows int
 
 class Environment
 {
@@ -80,7 +80,7 @@ public:
     int pathTo(int fromId, const DynArray<int>& prev, DynArray<int>& path) const;
 
     // Minimum dist[] over CHARGING locations; onlyUp=true counts stationUp only.
-    // Returns -1 if none. Caller converts -1 to reserve 0 (plan §13.5).
+    // Returns -1 if none.
     int nearestChargerCost(const DynArray<int>& dist, bool onlyUp) const;
 
     // Cost of the road joining two neighbours (ignores the blocked flag).
