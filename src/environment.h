@@ -1,73 +1,96 @@
 #ifndef ENVIRONMENT_H
 #define ENVIRONMENT_H
 
+#include "type.h"
 #include "dynarray.h"
-#include "minheap.h"
-
-const int INF = 1000000000;   // "no route yet"
+#include <string>
+using namespace std;
 
 struct Location
 {
     int id;
-    bool charger;          // true for CHARGING locations
-    bool stationUp;        // false while the station is down
-    DynArray<int> roads;   // indices of connections touching this location
+    string name;
+    int type;
+    bool stationUp;          // only matters when type is CHARGING
+    DynArray<int> edges;     // ids of the connections touching this location
+
+    Location()
+    {
+        id = -1;
+        name = "";
+        type = JUNCTION;
+        stationUp = true;
+    }
+    Location(int i, string n, int t)
+    {
+        id = i;
+        name = n;
+        type = t;
+        stationUp = true;
+    }
 };
 
 struct Connection
 {
     int id;
-    int a;                 // location index
-    int b;                 // location index
+    int a, b;                // ids of the two locations it joins
     int cost;
     bool blocked;
-};
 
-// One entry in the Dijkstra priority queue
-struct Item
-{
-    int dist;
-    int loc;               // location index
-
-    bool operator<(const Item& other) const
+    Connection()
     {
-        if (dist != other.dist)
-            return dist < other.dist;
-        return loc < other.loc;    // lower index first on ties
+        id = -1;
+        a = -1;
+        b = -1;
+        cost = 0;
+        blocked = false;
+    }
+    Connection(int i, int la, int lb, int c, bool bl)
+    {
+        id = i;
+        a = la;
+        b = lb;
+        cost = c;
+        blocked = bl;
     }
 };
 
+// =====================================================================
+// Environment: routing & graph services over the GLOBAL locvec/convec.
+// Contract frozen by team agreement  Bodies: P1, environment.cpp.
+// Invariants:
+//   - IDs are contiguous 1..n (loader enforces this).
+//   - dist/prev are indexed BY LOCATION ID: size n+1, slot 0 unused.
+//   - Roads are UNDIRECTED.
+// =====================================================================
+const int INF = 1000000000;  // unreachable; so INF + edge cost never overflows int
+
 class Environment
 {
-private:
-    DynArray<Location> locs;
-    DynArray<Connection> conns;
-    DynArray<int> idToIndex;       // location ID -> index in locs, or -1
-    DynArray<int> connIdToIndex;   // connection ID -> index in conns, or -1
-
-    static int lookup(const DynArray<int>& table, int id);
-    static void setSlot(DynArray<int>& table, int id, int value);
-
-    int findLocation(int id) const;
-
-    void relax(int u, DynArray<int>& dist, DynArray<int>& prev, MinHeap<Item>* pq);
-    void runSearch(int src, int target, bool useHeap,
-                   DynArray<int>& dist, DynArray<int>& prev);
-    void buildPath(int target, const DynArray<int>& prev, DynArray<int>& path);
-
 public:
-    bool addLocation(int id, bool charger);
-    bool addConnection(int id, int a, int b, int cost);
+    // Call EXACTLY ONCE after loadScenario(): fills Location.edges from convec.
+    void build();
+
+    // Performs a single-source shortest path search from the given location.
+    void distancesFrom(int srcId, DynArray<int>& dist, DynArray<int>& prev,
+                       bool ignoreBlocks = false) const;
+
+    // Follows prev from fromId to the search root; clears path, then fills it
+    // in TRAVEL order: fromId, ..., root. Returns total cost, -1 if unreachable.
+    int pathTo(int fromId, const DynArray<int>& prev, DynArray<int>& path) const;
+
+    // Minimum dist[] over CHARGING locations; onlyUp=true counts stationUp only.
+    // Returns -1 if none.
+    int nearestChargerCost(const DynArray<int>& dist, bool onlyUp) const;
+
+    // Cost of the road joining two neighbours (ignores the blocked flag).
+    // -1 if no such connection exists.
+    int edgeCost(int locA, int locB) const;
+
+    // Event setters: flip flags on the GLOBAL convec/locvec so every later
+    // search sees the change. Return false on an invalid id.
     bool setBlocked(int connId, bool blocked);
     bool setStationUp(int locId, bool up);
-
-    // Returns the total cost, or -1 if there is no route.
-    // path receives the location IDs from start to end.
-    // useHeap = false uses the linear scan, true uses the heap.
-    int shortestPath(int fromId, int toId, DynArray<int>& path, bool useHeap);
-
-    // Returns the ID of the nearest working charger, or -1 if none.
-    int nearestCharger(int fromId, DynArray<int>& path);
 };
 
 #endif

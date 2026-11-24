@@ -44,6 +44,14 @@ public:
         return *this;
     }
 
+    int size() const { 
+        return count; 
+    }
+
+    const T& operator[](int i) const { 
+        return data[i]; 
+    }
+
     ~DynArray()
     {
         delete[] data;
@@ -79,16 +87,6 @@ public:
     T& operator[](int i)
     {
         return data[i];
-    }
-
-    const T& operator[](int i) const
-    {
-        return data[i];
-    }
-
-    int size() const
-    {
-        return count;
     }
 };
 

@@ -1,228 +1,177 @@
 #include "environment.h"
+#include "minheap.h"
 
-int Environment::lookup(const DynArray<int>& table, int id)
+// Index in locvec of the location with this id, or -1.
+// IDs are 1..n, so index = id - 1.
+static int locIndexOf(int id)
 {
-    if (id < 0 || id >= table.size())
+    if (id < 1 || id > locvec.size())
         return -1;
-    return table[id];
+    return id - 1;
 }
 
-void Environment::setSlot(DynArray<int>& table, int id, int value)
+// Index in convec of the connection with this id, or -1.
+static int connIndexOf(int id)
 {
-    while (table.size() <= id)
-        table.push_back(-1);
-    table[id] = value;
+    for (int i = 0; i < convec.size(); i++)
+        if (convec[i].id == id)
+            return i;
+    return -1;
 }
 
-int Environment::findLocation(int id) const
+// One heap entry: a location and its best known distance.
+struct HeapNode
 {
-    return lookup(idToIndex, id);
+    int id;
+    int dist;
+
+    HeapNode() { id = -1; dist = INF; }
+    HeapNode(int i, int d) { id = i; dist = d; }
+
+    bool operator<(const HeapNode& o) const
+    {
+        if (dist != o.dist) return dist < o.dist;
+        return id < o.id;
+    }
+};
+
+void Environment::build()
+{
+    for (int i = 0; i < locvec.size(); i++)
+        while (locvec[i].edges.size() > 0)
+            locvec[i].edges.pop_back();
+
+    for (int i = 0; i < convec.size(); i++)
+    {
+        int la = locIndexOf(convec[i].a);
+        int lb = locIndexOf(convec[i].b);
+        if (la != -1) locvec[la].edges.push_back(convec[i].id);
+        if (lb != -1) locvec[lb].edges.push_back(convec[i].id);
+    }
 }
 
-bool Environment::addLocation(int id, bool charger)
+// Single-source Dijkstra using the heap. dist and prev are indexed by location ID.
+void Environment::distancesFrom(int srcId, DynArray<int>& dist, DynArray<int>& prev,
+                                bool ignoreBlocks) const
 {
-    if (id < 0 || findLocation(id) != -1)
-        return false;                  // bad or duplicate ID
+    int n = locvec.size();
+    DynArray<bool> done;
+    dist = DynArray<int>();
+    prev = DynArray<int>();
 
-    Location loc;
-    loc.id = id;
-    loc.charger = charger;
-    loc.stationUp = true;
-    locs.push_back(loc);
+    for (int id = 0; id <= n; id++)
+    {
+        dist.push_back(INF);
+        prev.push_back(-2);        // -2 = unreachable
+        done.push_back(false);
+    }
 
-    setSlot(idToIndex, id, locs.size() - 1);
-    return true;
+    if (locIndexOf(srcId) == -1)
+        return;
+
+    dist[srcId] = 0;
+    prev[srcId] = -1;              // -1 = the source
+
+    MinHeap<HeapNode> pq;
+    pq.push(HeapNode(srcId, 0));
+
+    while (!pq.isEmpty())
+    {
+        HeapNode cur = pq.pop();
+        int u = cur.id;
+        if (done[u])
+            continue;
+        done[u] = true;
+
+        const Location& lu = locvec[locIndexOf(u)];
+        for (int k = 0; k < lu.edges.size(); k++)
+        {
+            int ci = connIndexOf(lu.edges[k]);
+            if (ci == -1)
+                continue;
+            const Connection& c = convec[ci];
+            if (c.blocked && !ignoreBlocks)
+                continue;
+
+            int v = (c.a == u) ? c.b : c.a;
+            int nd = dist[u] + c.cost;
+            if (nd < dist[v])
+            {
+                dist[v] = nd;
+                prev[v] = u;
+                if (pq.contains(v))
+                    pq.updateKey(v, HeapNode(v, nd));
+                else
+                    pq.push(HeapNode(v, nd));
+            }
+        }
+    }
 }
 
-bool Environment::addConnection(int id, int a, int b, int cost)
+// Follows prev from fromId back to the source, stores the path in travel order,
+// and returns the total cost (-1 if unreachable).
+int Environment::pathTo(int fromId, const DynArray<int>& prev, DynArray<int>& path) const
 {
-    if (id < 0 || cost <= 0 || a == b)
-        return false;
-    if (lookup(connIdToIndex, id) != -1)
-        return false;
+    path = DynArray<int>();
+    if (fromId < 0 || fromId >= prev.size() || prev[fromId] == -2)
+        return -1;
 
-    int ia = findLocation(a);
-    int ib = findLocation(b);
-    if (ia == -1 || ib == -1)
-        return false;                  // unknown location
+    DynArray<int> reversed;
+    int cur = fromId;
+    while (cur != -1)
+    {
+        reversed.push_back(cur);
+        cur = prev[cur];
+    }
+    for (int i = reversed.size() - 1; i >= 0; i--)
+        path.push_back(reversed[i]);
 
-    Connection c;
-    c.id = id;
-    c.a = ia;
-    c.b = ib;
-    c.cost = cost;
-    c.blocked = false;
-    conns.push_back(c);
+    int total = 0;
+    for (int i = 0; i + 1 < path.size(); i++)
+        total += edgeCost(path[i], path[i + 1]);
+    return total;
+}
 
-    int ci = conns.size() - 1;
-    setSlot(connIdToIndex, id, ci);
-    locs[ia].roads.push_back(ci);      // both ends know about this road
-    locs[ib].roads.push_back(ci);
-    return true;
+int Environment::nearestChargerCost(const DynArray<int>& dist, bool onlyUp) const
+{
+    int best = -1;
+    for (int i = 0; i < locvec.size(); i++)
+    {
+        const Location& loc = locvec[i];
+        if (loc.type != CHARGING) continue;
+        if (onlyUp && !loc.stationUp) continue;
+        if (loc.id >= dist.size() || dist[loc.id] >= INF) continue;
+        if (best == -1 || dist[loc.id] < best)
+            best = dist[loc.id];
+    }
+    return best;
+}
+
+int Environment::edgeCost(int locA, int locB) const
+{
+    int best = -1;
+    for (int i = 0; i < convec.size(); i++)
+    {
+        const Connection& c = convec[i];
+        bool match = (c.a == locA && c.b == locB) || (c.a == locB && c.b == locA);
+        if (match && (best == -1 || c.cost < best))
+            best = c.cost;
+    }
+    return best;
 }
 
 bool Environment::setBlocked(int connId, bool blocked)
 {
-    int ci = lookup(connIdToIndex, connId);
-    if (ci == -1)
-        return false;
-    conns[ci].blocked = blocked;
+    int ci = connIndexOf(connId);
+    if (ci == -1) return false;
+    convec[ci].blocked = blocked;
     return true;
 }
 
 bool Environment::setStationUp(int locId, bool up)
 {
-    int li = findLocation(locId);
-    if (li == -1 || !locs[li].charger)
-        return false;
-    locs[li].stationUp = up;
+    int li = locIndexOf(locId);
+    if (li == -1) return false;
+    locvec[li].stationUp = up;
     return true;
-}
-
-// Tries every road from u. If a road gives a shorter way to a neighbour, update it.
-void Environment::relax(int u, DynArray<int>& dist, DynArray<int>& prev, MinHeap<Item>* pq)
-{
-    for (int k = 0; k < locs[u].roads.size(); k++)
-    {
-        int ci = locs[u].roads[k];
-        Connection& c = conns[ci];
-        if (c.blocked)
-            continue;
-
-        int v = (c.a == u) ? c.b : c.a;     // the other end of the road
-        int newDist = dist[u] + c.cost;
-
-        if (newDist < dist[v])
-        {
-            dist[v] = newDist;
-            prev[v] = u;
-            if (pq != nullptr)
-            {
-                Item it;
-                it.dist = newDist;
-                it.loc = v;
-                pq->push(it);
-            }
-        }
-    }
-}
-
-// Dijkstra from src. Stops early when target is reached (target = -1 means no stop).
-void Environment::runSearch(int src, int target, bool useHeap,
-                            DynArray<int>& dist, DynArray<int>& prev)
-{
-    int n = locs.size();
-    DynArray<bool> done;
-
-    for (int i = 0; i < n; i++)
-    {
-        dist.push_back(INF);
-        prev.push_back(-1);
-        done.push_back(false);
-    }
-    dist[src] = 0;
-
-    if (useHeap)
-    {
-        MinHeap<Item> pq;
-        Item start;
-        start.dist = 0;
-        start.loc = src;
-        pq.push(start);
-
-        while (!pq.isEmpty())
-        {
-            Item cur = pq.pop();
-            int u = cur.loc;
-            if (done[u])
-                continue;              // an old, worse entry; skip it
-            done[u] = true;
-            if (u == target)
-                break;
-            relax(u, dist, prev, &pq);
-        }
-    }
-    else
-    {
-        for (int step = 0; step < n; step++)
-        {
-            // find the unvisited location with the smallest distance
-            int u = -1;
-            for (int i = 0; i < n; i++)
-            {
-                if (!done[i] && dist[i] < INF && (u == -1 || dist[i] < dist[u]))
-                    u = i;
-            }
-            if (u == -1)
-                break;                 // nothing else is reachable
-            done[u] = true;
-            if (u == target)
-                break;
-            relax(u, dist, prev, nullptr);
-        }
-    }
-}
-
-// Follows prev from target back to the start, then stores the IDs in order.
-void Environment::buildPath(int target, const DynArray<int>& prev, DynArray<int>& path)
-{
-    DynArray<int> backwards;
-    int cur = target;
-    while (cur != -1)
-    {
-        backwards.push_back(locs[cur].id);
-        cur = prev[cur];
-    }
-
-    path.clear();
-    for (int i = backwards.size() - 1; i >= 0; i--)
-        path.push_back(backwards[i]);
-}
-
-int Environment::shortestPath(int fromId, int toId, DynArray<int>& path, bool useHeap)
-{
-    path.clear();
-    int from = findLocation(fromId);
-    int to = findLocation(toId);
-    if (from == -1 || to == -1)
-        return -1;
-
-    DynArray<int> dist;
-    DynArray<int> prev;
-    runSearch(from, to, useHeap, dist, prev);
-
-    if (dist[to] >= INF)
-        return -1;
-
-    buildPath(to, prev, path);
-    return dist[to];
-}
-
-int Environment::nearestCharger(int fromId, DynArray<int>& path)
-{
-    path.clear();
-    int from = findLocation(fromId);
-    if (from == -1)
-        return -1;
-
-    DynArray<int> dist;
-    DynArray<int> prev;
-    runSearch(from, -1, true, dist, prev);   // search everywhere, use the heap
-
-    int best = -1;
-    for (int i = 0; i < locs.size(); i++)
-    {
-        if (!locs[i].charger || !locs[i].stationUp)
-            continue;
-        if (dist[i] >= INF)
-            continue;
-        if (best == -1 || dist[i] < dist[best])
-            best = i;
-    }
-
-    if (best == -1)
-        return -1;
-
-    buildPath(best, prev, path);
-    return locs[best].id;
 }
