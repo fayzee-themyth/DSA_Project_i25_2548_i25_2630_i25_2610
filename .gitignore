@@ -1,4 +1,9 @@
 *.exe
 *.o
+*.obj
+log.txt
+log1.txt
+log_a.txt
+final_state.txt
 probe*.cpp
-tests/log_test.txt
+build/

@@ -1,0 +1,1689 @@
+[t=9] REQUEST 38 REPORTED loc=88 cat=FIRE urgency=2
+[t=9] REQUEST 82 REPORTED loc=66 cat=FIRE urgency=5
+[t=9] REQUEST 82 PENDING -> ASSIGNED robot=15
+[t=9] ROBOT 15 Available -> Travelling
+[t=9] REQUEST 38 PENDING -> ASSIGNED robot=17
+[t=9] ROBOT 17 Available -> Travelling
+[t=9] ROBOT 15 MOVE 117 -> 116 battery=150
+[t=9] ROBOT 17 MOVE 105 -> 104 battery=93
+[t=9] ROBOT 17 MOVE 104 -> 103 battery=92
+[t=10] ROBOT 15 MOVE 116 -> 68 battery=148
+[t=10] ROBOT 17 MOVE 103 -> 90 battery=90
+[t=11] ROBOT 16 Available -> Unavailable
+[t=11] EVENT ROBOT_OFFLINE robot=16
+[t=11] ROBOT 17 MOVE 90 -> 89 battery=89
+[t=12] ROBOT 15 MOVE 68 -> 67 battery=144
+[t=12] ROBOT 17 MOVE 89 -> 88 battery=87
+[t=12] REQUEST 38 ASSIGNED -> IN_PROGRESS
+[t=12] ROBOT 17 Travelling -> Performing
+[t=13] REQUEST 38 COMPLETED
+[t=13] ROBOT 17 Performing -> Available
+[t=14] ROBOT 15 MOVE 67 -> 66 battery=141
+[t=14] REQUEST 82 ASSIGNED -> IN_PROGRESS
+[t=14] ROBOT 15 Travelling -> Performing
+[t=15] EVENT SET_URGENCY req=80 urgency=5
+[t=15] REQUEST 32 REPORTED loc=93 cat=SEARCH urgency=2
+[t=15] REQUEST 32 PENDING -> ASSIGNED robot=10
+[t=15] ROBOT 10 Available -> Travelling
+[t=16] ROBOT 10 MOVE 92 -> 93 battery=172
+[t=16] REQUEST 32 ASSIGNED -> IN_PROGRESS
+[t=16] ROBOT 10 Travelling -> Performing
+[t=18] REQUEST 32 COMPLETED
+[t=18] ROBOT 10 Performing -> Available
+[t=20] REQUEST 3 REPORTED loc=31 cat=SUPPLY urgency=3
+[t=20] REQUEST 40 REPORTED loc=64 cat=SEARCH urgency=5
+[t=20] REQUEST 40 PENDING -> ASSIGNED robot=20
+[t=20] ROBOT 20 Available -> Travelling
+[t=20] REQUEST 3 PENDING -> ASSIGNED robot=5
+[t=20] ROBOT 5 Available -> Travelling
+[t=20] ROBOT 5 MOVE 36 -> 32 battery=179
+[t=20] REQUEST 82 COMPLETED
+[t=20] ROBOT 15 Performing -> Available
+[t=22] ROBOT 20 MOVE 31 -> 62 battery=140
+[t=22] ROBOT 20 MOVE 62 -> 63 battery=139
+[t=23] ROBOT 20 MOVE 63 -> 64 battery=137
+[t=23] REQUEST 40 ASSIGNED -> IN_PROGRESS
+[t=23] ROBOT 20 Travelling -> Performing
+[t=24] ROBOT 12 Available -> Unavailable
+[t=24] EVENT ROBOT_OFFLINE robot=12
+[t=24] ROBOT 5 MOVE 32 -> 31 battery=170
+[t=24] REQUEST 3 ASSIGNED -> IN_PROGRESS
+[t=24] ROBOT 5 Travelling -> Performing
+[t=28] REQUEST 40 COMPLETED
+[t=28] ROBOT 20 Performing -> Available
+[t=29] REQUEST 44 REPORTED loc=55 cat=SEARCH urgency=4
+[t=29] REQUEST 44 PENDING -> ASSIGNED robot=19
+[t=29] ROBOT 19 Available -> Travelling
+[t=29] ROBOT 19 MOVE 105 -> 104 battery=162
+[t=29] ROBOT 19 MOVE 104 -> 103 battery=161
+[t=29] REQUEST 3 COMPLETED
+[t=29] ROBOT 5 Performing -> Available
+[t=30] ROBOT 19 MOVE 103 -> 53 battery=160
+[t=30] ROBOT 19 MOVE 53 -> 54 battery=159
+[t=32] ROBOT 19 MOVE 54 -> 55 battery=156
+[t=32] REQUEST 44 ASSIGNED -> IN_PROGRESS
+[t=32] ROBOT 19 Travelling -> Performing
+[t=33] EVENT UNBLOCK conn=141
+[t=34] REQUEST 21 REPORTED loc=95 cat=MEDICAL urgency=2
+[t=34] REQUEST 21 PENDING -> ASSIGNED robot=10
+[t=34] ROBOT 10 Available -> Travelling
+[t=34] ROBOT 10 MOVE 93 -> 94 battery=164
+[t=35] ROBOT 10 MOVE 94 -> 95 battery=162
+[t=35] REQUEST 21 ASSIGNED -> IN_PROGRESS
+[t=35] ROBOT 10 Travelling -> Performing
+[t=36] REQUEST 41 REPORTED loc=36 cat=MEDICAL urgency=1
+[t=36] REQUEST 41 PENDING -> ASSIGNED robot=1
+[t=36] ROBOT 1 Available -> Travelling
+[t=36] ROBOT 1 MOVE 88 -> 87 battery=152
+[t=36] ROBOT 1 MOVE 87 -> 81 battery=151
+[t=37] EVENT SET_URGENCY req=79 urgency=5
+[t=37] REQUEST 95 REPORTED loc=37 cat=SUPPLY urgency=2
+[t=37] REQUEST 95 PENDING -> ASSIGNED robot=23
+[t=37] ROBOT 23 Available -> Travelling
+[t=37] ROBOT 23 MOVE 110 -> 78 battery=183
+[t=37] ROBOT 23 MOVE 78 -> 79 battery=182
+[t=37] REQUEST 44 COMPLETED
+[t=37] ROBOT 19 Performing -> Available
+[t=40] REQUEST 91 REPORTED loc=102 cat=SUPPLY urgency=5
+[t=40] REQUEST 91 PENDING -> ASSIGNED robot=3
+[t=40] ROBOT 3 Available -> Travelling
+[t=40] ROBOT 1 MOVE 81 -> 36 battery=143
+[t=40] ROBOT 3 MOVE 104 -> 103 battery=173
+[t=40] REQUEST 41 ASSIGNED -> IN_PROGRESS
+[t=40] ROBOT 1 Travelling -> Performing
+[t=41] REQUEST 13 REPORTED loc=32 cat=MEDICAL urgency=3
+[t=41] REQUEST 139 REPORTED loc=78 cat=SUPPLY urgency=4
+[t=41] REQUEST 139 PENDING -> ASSIGNED robot=18
+[t=41] ROBOT 18 Available -> Travelling
+[t=41] REQUEST 13 PENDING -> ASSIGNED robot=5
+[t=41] ROBOT 5 Available -> Travelling
+[t=41] ROBOT 3 MOVE 103 -> 102 battery=171
+[t=41] ROBOT 23 MOVE 79 -> 38 battery=175
+[t=41] REQUEST 91 ASSIGNED -> IN_PROGRESS
+[t=41] ROBOT 3 Travelling -> Performing
+[t=42] REQUEST 122 REPORTED loc=71 cat=FIRE urgency=2
+[t=42] REQUEST 122 PENDING -> ASSIGNED robot=2
+[t=42] ROBOT 2 Available -> Travelling
+[t=42] ROBOT 18 MOVE 111 -> 110 battery=135
+[t=42] ROBOT 23 MOVE 38 -> 37 battery=172
+[t=42] REQUEST 41 COMPLETED
+[t=42] ROBOT 1 Performing -> Available
+[t=42] REQUEST 91 COMPLETED
+[t=42] ROBOT 3 Performing -> Available
+[t=42] REQUEST 21 COMPLETED
+[t=42] ROBOT 10 Performing -> Available
+[t=42] REQUEST 95 ASSIGNED -> IN_PROGRESS
+[t=42] ROBOT 23 Travelling -> Performing
+[t=43] ROBOT 2 MOVE 10 -> 9 battery=173
+[t=43] ROBOT 2 MOVE 9 -> 8 battery=172
+[t=43] ROBOT 18 MOVE 110 -> 78 battery=134
+[t=43] REQUEST 139 ASSIGNED -> IN_PROGRESS
+[t=43] ROBOT 18 Travelling -> Performing
+[t=45] EVENT BLOCK conn=258
+[t=45] ROBOT 2 MOVE 8 -> 69 battery=169
+[t=45] ROBOT 2 MOVE 69 -> 70 battery=168
+[t=45] ROBOT 5 MOVE 31 -> 32 battery=149
+[t=45] REQUEST 13 ASSIGNED -> IN_PROGRESS
+[t=45] ROBOT 5 Travelling -> Performing
+[t=45] REQUEST 95 COMPLETED
+[t=45] ROBOT 23 Performing -> Available
+[t=46] ROBOT 2 MOVE 70 -> 71 battery=166
+[t=46] REQUEST 122 ASSIGNED -> IN_PROGRESS
+[t=46] ROBOT 2 Travelling -> Performing
+[t=46] REQUEST 13 COMPLETED
+[t=46] ROBOT 5 Performing -> Available
+[t=48] REQUEST 34 REPORTED loc=42 cat=FIRE urgency=4
+[t=48] REQUEST 34 PENDING -> ASSIGNED robot=20
+[t=48] ROBOT 20 Available -> Travelling
+[t=48] ROBOT 20 MOVE 64 -> 63 battery=123
+[t=48] REQUEST 122 COMPLETED
+[t=48] ROBOT 2 Performing -> Available
+[t=50] REQUEST 77 REPORTED loc=34 cat=MEDICAL urgency=1
+[t=50] REQUEST 93 REPORTED loc=36 cat=MEDICAL urgency=2
+[t=50] REQUEST 93 PENDING -> ASSIGNED robot=1
+[t=50] ROBOT 1 Available -> Travelling
+[t=50] REQUEST 77 PENDING -> ASSIGNED robot=11
+[t=50] ROBOT 11 Available -> Travelling
+[t=50] REQUEST 93 ASSIGNED -> IN_PROGRESS
+[t=50] ROBOT 1 Travelling -> Performing
+[t=50] REQUEST 139 COMPLETED
+[t=50] ROBOT 18 Performing -> Available
+[t=51] ROBOT 20 MOVE 63 -> 41 battery=117
+[t=52] REQUEST 4 REPORTED loc=117 cat=SEARCH urgency=5
+[t=52] REQUEST 11 REPORTED loc=52 cat=SUPPLY urgency=4
+[t=52] REQUEST 129 REPORTED loc=77 cat=MEDICAL urgency=5
+[t=52] REQUEST 4 PENDING -> ASSIGNED robot=5
+[t=52] ROBOT 5 Available -> Travelling
+[t=52] REQUEST 129 PENDING -> ASSIGNED robot=21
+[t=52] ROBOT 21 Available -> Travelling
+[t=52] REQUEST 11 PENDING -> ASSIGNED robot=3
+[t=52] ROBOT 3 Available -> Travelling
+[t=52] ROBOT 3 MOVE 102 -> 103 battery=165
+[t=52] ROBOT 11 MOVE 62 -> 34 battery=171
+[t=52] ROBOT 21 MOVE 6 -> 31 battery=145
+[t=52] REQUEST 77 ASSIGNED -> IN_PROGRESS
+[t=52] ROBOT 11 Travelling -> Performing
+[t=53] ROBOT 3 MOVE 103 -> 53 battery=164
+[t=53] REQUEST 93 COMPLETED
+[t=53] ROBOT 1 Performing -> Available
+[t=54] EVENT STATION_DOWN loc=72
+[t=54] REQUEST 112 REPORTED loc=26 cat=SEARCH urgency=1
+[t=54] REQUEST 112 PENDING -> ASSIGNED robot=9
+[t=54] ROBOT 9 Available -> Travelling
+[t=54] ROBOT 5 MOVE 32 -> 33 battery=139
+[t=54] ROBOT 20 MOVE 41 -> 42 battery=112
+[t=54] REQUEST 34 ASSIGNED -> IN_PROGRESS
+[t=54] ROBOT 20 Travelling -> Performing
+[t=55] REQUEST 47 REPORTED loc=13 cat=SUPPLY urgency=3
+[t=55] REQUEST 47 PENDING -> ASSIGNED robot=10
+[t=55] ROBOT 10 Available -> Travelling
+[t=55] ROBOT 3 MOVE 53 -> 52 battery=160
+[t=55] ROBOT 21 MOVE 31 -> 76 battery=140
+[t=55] REQUEST 11 ASSIGNED -> IN_PROGRESS
+[t=55] ROBOT 3 Travelling -> Performing
+[t=55] REQUEST 77 COMPLETED
+[t=55] ROBOT 11 Performing -> Available
+[t=56] ROBOT 5 MOVE 33 -> 117 battery=135
+[t=56] REQUEST 4 ASSIGNED -> IN_PROGRESS
+[t=56] ROBOT 5 Travelling -> Performing
+[t=56] REQUEST 34 COMPLETED
+[t=56] ROBOT 20 Performing -> Available
+[t=57] ROBOT 10 MOVE 95 -> 12 battery=140
+[t=58] REQUEST 14 REPORTED loc=91 cat=FIRE urgency=5
+[t=58] REQUEST 137 REPORTED loc=90 cat=MEDICAL urgency=3
+[t=58] REQUEST 14 PENDING -> ASSIGNED robot=17
+[t=58] ROBOT 17 Available -> Travelling
+[t=58] REQUEST 137 PENDING -> ASSIGNED robot=11
+[t=58] ROBOT 11 Available -> Travelling
+[t=58] ROBOT 9 MOVE 37 -> 26 battery=102
+[t=58] ROBOT 10 MOVE 12 -> 13 battery=138
+[t=58] ROBOT 17 MOVE 88 -> 89 battery=81
+[t=58] ROBOT 21 MOVE 76 -> 77 battery=134
+[t=58] REQUEST 112 ASSIGNED -> IN_PROGRESS
+[t=58] ROBOT 9 Travelling -> Performing
+[t=58] REQUEST 47 ASSIGNED -> IN_PROGRESS
+[t=58] ROBOT 10 Travelling -> Performing
+[t=58] REQUEST 129 ASSIGNED -> IN_PROGRESS
+[t=58] ROBOT 21 Travelling -> Performing
+[t=59] REQUEST 55 REPORTED loc=102 cat=SUPPLY urgency=3
+[t=59] REQUEST 55 PENDING -> ASSIGNED robot=13
+[t=59] ROBOT 13 Available -> Travelling
+[t=59] ROBOT 13 MOVE 89 -> 90 battery=139
+[t=59] ROBOT 17 MOVE 89 -> 90 battery=80
+[t=59] REQUEST 11 COMPLETED
+[t=59] ROBOT 3 Performing -> Available
+[t=60] EVENT STATION_DOWN loc=8
+[t=60] ROBOT 11 MOVE 34 -> 2 battery=158
+[t=60] ROBOT 13 MOVE 90 -> 103 battery=137
+[t=60] ROBOT 17 MOVE 90 -> 91 battery=78
+[t=60] REQUEST 4 COMPLETED
+[t=60] ROBOT 5 Performing -> Available
+[t=60] REQUEST 47 COMPLETED
+[t=60] ROBOT 10 Performing -> Available
+[t=60] REQUEST 14 ASSIGNED -> IN_PROGRESS
+[t=60] ROBOT 17 Travelling -> Performing
+[t=61] REQUEST 107 REPORTED loc=46 cat=SUPPLY urgency=4
+[t=61] REQUEST 107 PENDING -> ASSIGNED robot=8
+[t=61] ROBOT 8 Available -> Travelling
+[t=61] ROBOT 11 MOVE 2 -> 9 battery=156
+[t=61] ROBOT 11 MOVE 9 -> 8 battery=155
+[t=61] ROBOT 13 MOVE 103 -> 102 battery=135
+[t=61] REQUEST 107 ASSIGNED -> IN_PROGRESS
+[t=61] ROBOT 8 Travelling -> Performing
+[t=61] REQUEST 55 ASSIGNED -> IN_PROGRESS
+[t=61] ROBOT 13 Travelling -> Performing
+[t=62] ROBOT 11 MOVE 8 -> 90 battery=153
+[t=62] REQUEST 137 ASSIGNED -> IN_PROGRESS
+[t=62] ROBOT 11 Travelling -> Performing
+[t=63] REQUEST 33 REPORTED loc=53 cat=MEDICAL urgency=3
+[t=63] REQUEST 33 PENDING -> ASSIGNED robot=5
+[t=63] ROBOT 5 Available -> Travelling
+[t=63] ROBOT 5 MOVE 117 -> 116 battery=123
+[t=63] REQUEST 107 COMPLETED
+[t=63] ROBOT 8 Performing -> Available
+[t=64] EVENT STATION_UP loc=112
+[t=64] REQUEST 112 COMPLETED
+[t=64] ROBOT 9 Performing -> Available
+[t=64] REQUEST 137 COMPLETED
+[t=64] ROBOT 11 Performing -> Available
+[t=64] REQUEST 14 COMPLETED
+[t=64] ROBOT 17 Performing -> Available
+[t=64] REQUEST 129 COMPLETED
+[t=64] ROBOT 21 Performing -> Available
+[t=65] REQUEST 88 REPORTED loc=83 cat=SEARCH urgency=3
+[t=65] REQUEST 88 PENDING -> ASSIGNED robot=4
+[t=65] ROBOT 4 Available -> Travelling
+[t=65] ROBOT 4 MOVE 101 -> 102 battery=197
+[t=66] ROBOT 4 MOVE 102 -> 103 battery=195
+[t=67] REQUEST 25 REPORTED loc=108 cat=MEDICAL urgency=3
+[t=67] REQUEST 25 PENDING -> ASSIGNED robot=11
+[t=67] ROBOT 11 Available -> Travelling
+[t=67] ROBOT 4 MOVE 103 -> 90 battery=193
+[t=67] ROBOT 5 MOVE 116 -> 17 battery=116
+[t=67] ROBOT 5 MOVE 17 -> 105 battery=115
+[t=67] ROBOT 11 MOVE 90 -> 89 battery=146
+[t=67] REQUEST 55 COMPLETED
+[t=67] ROBOT 13 Performing -> Available
+[t=68] ROBOT 4 MOVE 90 -> 83 battery=190
+[t=68] ROBOT 5 MOVE 105 -> 104 battery=114
+[t=68] ROBOT 5 MOVE 104 -> 103 battery=113
+[t=68] ROBOT 11 MOVE 89 -> 88 battery=144
+[t=68] ROBOT 11 MOVE 88 -> 87 battery=143
+[t=68] REQUEST 88 ASSIGNED -> IN_PROGRESS
+[t=68] ROBOT 4 Travelling -> Performing
+[t=69] ROBOT 5 MOVE 103 -> 53 battery=112
+[t=69] ROBOT 11 MOVE 87 -> 81 battery=142
+[t=69] REQUEST 33 ASSIGNED -> IN_PROGRESS
+[t=69] ROBOT 5 Travelling -> Performing
+[t=70] REQUEST 50 REPORTED loc=78 cat=FIRE urgency=1
+[t=70] REQUEST 50 PENDING -> ASSIGNED robot=17
+[t=70] ROBOT 17 Available -> Travelling
+[t=70] ROBOT 17 MOVE 91 -> 90 battery=66
+[t=71] ROBOT 11 MOVE 81 -> 108 battery=137
+[t=71] ROBOT 17 MOVE 90 -> 103 battery=64
+[t=71] REQUEST 33 COMPLETED
+[t=71] ROBOT 5 Performing -> Available
+[t=71] REQUEST 25 ASSIGNED -> IN_PROGRESS
+[t=71] ROBOT 11 Travelling -> Performing
+[t=72] ROBOT 17 MOVE 103 -> 104 battery=63
+[t=72] REQUEST 88 COMPLETED
+[t=72] ROBOT 4 Performing -> Available
+[t=73] ROBOT 17 MOVE 104 -> 78 battery=61
+[t=73] REQUEST 50 ASSIGNED -> IN_PROGRESS
+[t=73] ROBOT 17 Travelling -> Performing
+[t=75] REQUEST 25 COMPLETED
+[t=75] ROBOT 11 Performing -> Available
+[t=77] REQUEST 105 REPORTED loc=11 cat=MEDICAL urgency=3
+[t=77] REQUEST 105 PENDING -> ASSIGNED robot=10
+[t=77] ROBOT 10 Available -> Travelling
+[t=77] ROBOT 10 MOVE 13 -> 12 battery=130
+[t=78] REQUEST 9 REPORTED loc=115 cat=MEDICAL urgency=5
+[t=78] REQUEST 9 PENDING -> ASSIGNED robot=5
+[t=78] ROBOT 5 Available -> Travelling
+[t=78] ROBOT 5 MOVE 53 -> 103 battery=105
+[t=78] ROBOT 5 MOVE 103 -> 104 battery=104
+[t=79] EVENT BLOCK conn=215
+[t=79] EVENT SET_URGENCY req=40 urgency=5
+[t=79] REQUEST 79 REPORTED loc=116 cat=SUPPLY urgency=5
+[t=79] REQUEST 79 PENDING -> ASSIGNED robot=3
+[t=79] ROBOT 3 Available -> Travelling
+[t=79] ROBOT 3 MOVE 52 -> 51 battery=149
+[t=79] ROBOT 10 MOVE 12 -> 11 battery=127
+[t=79] REQUEST 105 ASSIGNED -> IN_PROGRESS
+[t=79] ROBOT 10 Travelling -> Performing
+[t=80] ROBOT 5 MOVE 104 -> 59 battery=101
+[t=80] REQUEST 105 COMPLETED
+[t=80] ROBOT 10 Performing -> Available
+[t=80] REQUEST 50 COMPLETED
+[t=80] ROBOT 17 Performing -> Available
+[t=82] ROBOT 5 MOVE 59 -> 60 battery=96
+[t=83] ROBOT 3 MOVE 51 -> 116 battery=141
+[t=83] REQUEST 79 ASSIGNED -> IN_PROGRESS
+[t=83] ROBOT 3 Travelling -> Performing
+[t=84] REQUEST 67 REPORTED loc=74 cat=SUPPLY urgency=1
+[t=84] REQUEST 67 PENDING -> ASSIGNED robot=8
+[t=84] ROBOT 8 Available -> Travelling
+[t=84] ROBOT 5 MOVE 60 -> 115 battery=93
+[t=84] REQUEST 9 ASSIGNED -> IN_PROGRESS
+[t=84] ROBOT 5 Travelling -> Performing
+[t=85] REQUEST 9 COMPLETED
+[t=85] ROBOT 5 Performing -> Available
+[t=87] REQUEST 79 COMPLETED
+[t=87] ROBOT 3 Performing -> Available
+[t=88] ROBOT 8 MOVE 46 -> 75 battery=139
+[t=89] ROBOT 8 MOVE 75 -> 74 battery=137
+[t=89] REQUEST 67 ASSIGNED -> IN_PROGRESS
+[t=89] ROBOT 8 Travelling -> Performing
+[t=93] REQUEST 67 COMPLETED
+[t=93] ROBOT 8 Performing -> Available
+[t=94] EVENT UNBLOCK conn=241
+[t=98] REQUEST 58 REPORTED loc=67 cat=FIRE urgency=2
+[t=98] REQUEST 58 PENDING -> ASSIGNED robot=15
+[t=98] ROBOT 15 Available -> Travelling
+[t=99] ROBOT 15 MOVE 66 -> 67 battery=124
+[t=99] REQUEST 58 ASSIGNED -> IN_PROGRESS
+[t=99] ROBOT 15 Travelling -> Performing
+[t=101] REQUEST 58 COMPLETED
+[t=101] ROBOT 15 Performing -> Available
+[t=105] REQUEST 84 REPORTED loc=69 cat=SEARCH urgency=3
+[t=105] REQUEST 84 PENDING -> ASSIGNED robot=19
+[t=105] ROBOT 19 Available -> Travelling
+[t=106] REQUEST 96 REPORTED loc=119 cat=SEARCH urgency=3
+[t=106] REQUEST 96 PENDING -> ASSIGNED robot=5
+[t=106] ROBOT 5 Available -> Travelling
+[t=107] ROBOT 5 MOVE 115 -> 116 battery=85
+[t=107] ROBOT 19 MOVE 55 -> 70 battery=138
+[t=108] ROBOT 5 MOVE 116 -> 117 battery=83
+[t=108] ROBOT 19 MOVE 70 -> 69 battery=137
+[t=108] REQUEST 84 ASSIGNED -> IN_PROGRESS
+[t=108] ROBOT 19 Travelling -> Performing
+[t=109] ROBOT 5 MOVE 117 -> 118 battery=81
+[t=110] REQUEST 46 REPORTED loc=84 cat=FIRE urgency=5
+[t=110] REQUEST 46 PENDING -> ASSIGNED robot=2
+[t=110] ROBOT 2 Available -> Travelling
+[t=110] ROBOT 2 MOVE 71 -> 70 battery=158
+[t=110] ROBOT 5 MOVE 118 -> 119 battery=80
+[t=110] REQUEST 96 ASSIGNED -> IN_PROGRESS
+[t=110] ROBOT 5 Travelling -> Performing
+[t=111] ROBOT 2 MOVE 70 -> 69 battery=157
+[t=111] REQUEST 96 COMPLETED
+[t=111] ROBOT 5 Performing -> Available
+[t=111] REQUEST 84 COMPLETED
+[t=111] ROBOT 19 Performing -> Available
+[t=113] REQUEST 52 REPORTED loc=69 cat=SEARCH urgency=5
+[t=113] REQUEST 52 PENDING -> ASSIGNED robot=19
+[t=113] ROBOT 19 Available -> Travelling
+[t=113] REQUEST 52 ASSIGNED -> IN_PROGRESS
+[t=113] ROBOT 19 Travelling -> Performing
+[t=114] REQUEST 135 REPORTED loc=112 cat=SUPPLY urgency=4
+[t=114] REQUEST 135 PENDING -> ASSIGNED robot=13
+[t=114] ROBOT 13 Available -> Travelling
+[t=114] ROBOT 2 MOVE 69 -> 84 battery=150
+[t=114] ROBOT 13 MOVE 102 -> 103 battery=119
+[t=114] REQUEST 46 ASSIGNED -> IN_PROGRESS
+[t=114] ROBOT 2 Travelling -> Performing
+[t=114] REQUEST 52 COMPLETED
+[t=114] ROBOT 19 Performing -> Available
+[t=116] REQUEST 73 REPORTED loc=24 cat=MEDICAL urgency=5
+[t=116] REQUEST 73 PENDING -> ASSIGNED robot=5
+[t=116] ROBOT 5 Available -> Travelling
+[t=118] REQUEST 20 REPORTED loc=116 cat=SEARCH urgency=3
+[t=118] REQUEST 20 PENDING -> ASSIGNED robot=15
+[t=118] ROBOT 15 Available -> Travelling
+[t=118] ROBOT 5 MOVE 119 -> 23 battery=71
+[t=118] ROBOT 5 MOVE 23 -> 24 battery=70
+[t=118] REQUEST 73 ASSIGNED -> IN_PROGRESS
+[t=118] ROBOT 5 Travelling -> Performing
+[t=119] ROBOT 13 MOVE 103 -> 112 battery=110
+[t=119] ROBOT 15 MOVE 67 -> 68 battery=114
+[t=119] REQUEST 73 COMPLETED
+[t=119] ROBOT 5 Performing -> Available
+[t=119] REQUEST 135 ASSIGNED -> IN_PROGRESS
+[t=119] ROBOT 13 Travelling -> Performing
+[t=120] ROBOT 15 MOVE 68 -> 116 battery=112
+[t=120] REQUEST 46 COMPLETED
+[t=120] ROBOT 2 Performing -> Available
+[t=120] REQUEST 20 ASSIGNED -> IN_PROGRESS
+[t=120] ROBOT 15 Travelling -> Performing
+[t=121] REQUEST 20 COMPLETED
+[t=121] ROBOT 15 Performing -> Available
+[t=125] REQUEST 135 COMPLETED
+[t=125] ROBOT 13 Performing -> Available
+[t=128] REQUEST 22 REPORTED loc=96 cat=FIRE urgency=3
+[t=128] REQUEST 136 REPORTED loc=4 cat=SEARCH urgency=4
+[t=128] REQUEST 136 PENDING -> ASSIGNED robot=5
+[t=128] ROBOT 5 Available -> Travelling
+[t=128] REQUEST 22 PENDING -> ASSIGNED robot=22
+[t=128] ROBOT 22 Available -> Travelling
+[t=128] ROBOT 5 MOVE 24 -> 23 battery=65
+[t=128] ROBOT 22 MOVE 93 -> 94 battery=106
+[t=129] REQUEST 100 REPORTED loc=99 cat=SEARCH urgency=5
+[t=129] REQUEST 100 PENDING -> ASSIGNED robot=14
+[t=129] ROBOT 14 Available -> Travelling
+[t=130] ROBOT 14 MOVE 110 -> 109 battery=142
+[t=131] REQUEST 114 REPORTED loc=117 cat=FIRE urgency=5
+[t=131] REQUEST 114 PENDING -> ASSIGNED robot=15
+[t=131] ROBOT 15 Available -> Travelling
+[t=131] ROBOT 5 MOVE 23 -> 22 battery=58
+[t=131] ROBOT 15 MOVE 116 -> 117 battery=106
+[t=131] ROBOT 22 MOVE 94 -> 96 battery=100
+[t=131] REQUEST 114 ASSIGNED -> IN_PROGRESS
+[t=131] ROBOT 15 Travelling -> Performing
+[t=131] REQUEST 22 ASSIGNED -> IN_PROGRESS
+[t=131] ROBOT 22 Travelling -> Performing
+[t=134] ROBOT 5 MOVE 22 -> 3 battery=53
+[t=134] ROBOT 14 MOVE 109 -> 98 battery=134
+[t=135] ROBOT 5 MOVE 3 -> 4 battery=51
+[t=135] REQUEST 136 ASSIGNED -> IN_PROGRESS
+[t=135] ROBOT 5 Travelling -> Performing
+[t=136] EVENT SET_URGENCY req=108 urgency=5
+[t=136] REQUEST 49 REPORTED loc=112 cat=MEDICAL urgency=3
+[t=136] REQUEST 49 PENDING -> ASSIGNED robot=11
+[t=136] ROBOT 11 Available -> Travelling
+[t=136] ROBOT 14 MOVE 98 -> 99 battery=130
+[t=136] REQUEST 100 ASSIGNED -> IN_PROGRESS
+[t=136] ROBOT 14 Travelling -> Performing
+[t=136] REQUEST 114 COMPLETED
+[t=136] ROBOT 15 Performing -> Available
+[t=137] REQUEST 22 COMPLETED
+[t=137] ROBOT 22 Performing -> Available
+[t=139] REQUEST 53 REPORTED loc=88 cat=MEDICAL urgency=1
+[t=139] REQUEST 109 REPORTED loc=43 cat=MEDICAL urgency=5
+[t=139] REQUEST 109 PENDING -> ASSIGNED robot=15
+[t=139] ROBOT 15 Available -> Travelling
+[t=139] REQUEST 53 PENDING -> ASSIGNED robot=10
+[t=139] ROBOT 10 Available -> Travelling
+[t=139] ROBOT 11 MOVE 108 -> 107 battery=120
+[t=140] ROBOT 10 MOVE 11 -> 86 battery=119
+[t=141] REQUEST 133 REPORTED loc=50 cat=MEDICAL urgency=5
+[t=141] REQUEST 133 PENDING -> ASSIGNED robot=1
+[t=141] ROBOT 1 Available -> Travelling
+[t=141] ROBOT 11 MOVE 107 -> 113 battery=116
+[t=141] ROBOT 11 MOVE 113 -> 112 battery=115
+[t=141] ROBOT 15 MOVE 117 -> 43 battery=88
+[t=141] REQUEST 49 ASSIGNED -> IN_PROGRESS
+[t=141] ROBOT 11 Travelling -> Performing
+[t=141] REQUEST 109 ASSIGNED -> IN_PROGRESS
+[t=141] ROBOT 15 Travelling -> Performing
+[t=142] ROBOT 10 MOVE 86 -> 87 battery=116
+[t=142] ROBOT 10 MOVE 87 -> 88 battery=115
+[t=142] REQUEST 136 COMPLETED
+[t=142] ROBOT 5 Performing -> Returning
+[t=142] ROBOT 5 REROUTE new_cost=9
+[t=142] REQUEST 53 ASSIGNED -> IN_PROGRESS
+[t=142] ROBOT 10 Travelling -> Performing
+[t=143] ROBOT 1 MOVE 36 -> 35 battery=123
+[t=143] REQUEST 100 COMPLETED
+[t=143] ROBOT 14 Performing -> Available
+[t=144] REQUEST 68 REPORTED loc=24 cat=SEARCH urgency=5
+[t=144] REQUEST 68 PENDING -> ASSIGNED robot=9
+[t=144] ROBOT 9 Available -> Travelling
+[t=144] ROBOT 1 MOVE 35 -> 34 battery=122
+[t=144] REQUEST 49 COMPLETED
+[t=144] ROBOT 11 Performing -> Available
+[t=145] REQUEST 86 REPORTED loc=25 cat=FIRE urgency=2
+[t=145] REQUEST 86 PENDING -> ASSIGNED robot=17
+[t=145] ROBOT 17 Available -> Travelling
+[t=145] ROBOT 17 MOVE 78 -> 77 battery=43
+[t=145] REQUEST 109 COMPLETED
+[t=145] ROBOT 15 Performing -> Available
+[t=146] ROBOT 1 MOVE 34 -> 50 battery=118
+[t=146] ROBOT 5 MOVE 4 -> 5 battery=28
+[t=146] ROBOT 5 MOVE 5 -> 113 battery=27
+[t=146] ROBOT 9 MOVE 26 -> 25 battery=82
+[t=146] REQUEST 133 ASSIGNED -> IN_PROGRESS
+[t=146] ROBOT 1 Travelling -> Performing
+[t=147] REQUEST 56 REPORTED loc=46 cat=SEARCH urgency=3
+[t=147] REQUEST 76 REPORTED loc=85 cat=SEARCH urgency=1
+[t=147] REQUEST 56 PENDING -> ASSIGNED robot=15
+[t=147] ROBOT 15 Available -> Travelling
+[t=147] REQUEST 76 PENDING -> ASSIGNED robot=4
+[t=147] ROBOT 4 Available -> Travelling
+[t=147] ROBOT 5 MOVE 113 -> 112 battery=26
+[t=147] ROBOT 9 MOVE 25 -> 24 battery=80
+[t=147] ROBOT 5 Returning -> Recharging
+[t=147] ROBOT 5 RECHARGE battery=34
+[t=147] REQUEST 68 ASSIGNED -> IN_PROGRESS
+[t=147] ROBOT 9 Travelling -> Performing
+[t=148] ROBOT 15 MOVE 43 -> 44 battery=74
+[t=148] ROBOT 5 RECHARGE battery=42
+[t=148] REQUEST 53 COMPLETED
+[t=148] ROBOT 10 Performing -> Available
+[t=149] ROBOT 4 MOVE 83 -> 84 battery=175
+[t=149] ROBOT 17 MOVE 77 -> 25 battery=35
+[t=149] ROBOT 5 RECHARGE battery=50
+[t=149] REQUEST 86 ASSIGNED -> IN_PROGRESS
+[t=149] ROBOT 17 Travelling -> Performing
+[t=150] ROBOT 15 MOVE 44 -> 45 battery=71
+[t=150] ROBOT 15 MOVE 45 -> 46 battery=70
+[t=150] ROBOT 5 RECHARGE battery=58
+[t=150] REQUEST 68 COMPLETED
+[t=150] ROBOT 9 Performing -> Available
+[t=150] REQUEST 56 ASSIGNED -> IN_PROGRESS
+[t=150] ROBOT 15 Travelling -> Performing
+[t=151] REQUEST 101 REPORTED loc=91 cat=MEDICAL urgency=5
+[t=151] REQUEST 101 PENDING -> ASSIGNED robot=10
+[t=151] ROBOT 10 Available -> Travelling
+[t=151] ROBOT 4 MOVE 84 -> 85 battery=171
+[t=151] ROBOT 10 MOVE 88 -> 89 battery=99
+[t=151] REQUEST 76 ASSIGNED -> IN_PROGRESS
+[t=151] ROBOT 4 Travelling -> Performing
+[t=151] ROBOT 5 RECHARGE battery=66
+[t=152] ROBOT 10 MOVE 89 -> 90 battery=98
+[t=152] ROBOT 5 RECHARGE battery=74
+[t=153] EVENT BLOCK conn=230
+[t=153] REQUEST 5 REPORTED loc=60 cat=MEDICAL urgency=1
+[t=153] REQUEST 5 PENDING -> ASSIGNED robot=21
+[t=153] ROBOT 21 Available -> Travelling
+[t=153] ROBOT 10 MOVE 90 -> 91 battery=96
+[t=153] ROBOT 21 MOVE 77 -> 78 battery=118
+[t=153] REQUEST 133 COMPLETED
+[t=153] ROBOT 1 Performing -> Available
+[t=153] ROBOT 5 RECHARGE battery=82
+[t=153] REQUEST 101 ASSIGNED -> IN_PROGRESS
+[t=153] ROBOT 10 Travelling -> Performing
+[t=153] REQUEST 56 COMPLETED
+[t=153] ROBOT 15 Performing -> Available
+[t=154] ROBOT 21 MOVE 78 -> 110 battery=117
+[t=154] ROBOT 5 RECHARGE battery=90
+[t=155] REQUEST 45 REPORTED loc=13 cat=MEDICAL urgency=5
+[t=155] REQUEST 45 PENDING -> ASSIGNED robot=1
+[t=155] ROBOT 1 Available -> Travelling
+[t=155] ROBOT 5 RECHARGE battery=98
+[t=155] REQUEST 86 COMPLETED
+[t=155] ROBOT 17 Performing -> Returning
+[t=155] ROBOT 17 REROUTE new_cost=2
+[t=156] ROBOT 1 MOVE 50 -> 34 battery=98
+[t=156] ROBOT 17 MOVE 25 -> 24 battery=19
+[t=156] ROBOT 21 MOVE 110 -> 111 battery=113
+[t=156] REQUEST 76 COMPLETED
+[t=156] ROBOT 4 Performing -> Available
+[t=156] ROBOT 5 RECHARGE battery=106
+[t=156] ROBOT 17 Returning -> Recharging
+[t=156] ROBOT 17 RECHARGE battery=27
+[t=157] ROBOT 1 MOVE 34 -> 35 battery=97
+[t=157] ROBOT 5 RECHARGE battery=114
+[t=157] REQUEST 101 COMPLETED
+[t=157] ROBOT 10 Performing -> Available
+[t=157] ROBOT 17 RECHARGE battery=35
+[t=158] REQUEST 30 REPORTED loc=111 cat=FIRE urgency=1
+[t=158] REQUEST 30 PENDING -> ASSIGNED robot=10
+[t=158] ROBOT 10 Available -> Travelling
+[t=158] ROBOT 10 MOVE 91 -> 90 battery=84
+[t=158] ROBOT 21 MOVE 111 -> 60 battery=109
+[t=158] ROBOT 5 RECHARGE battery=122
+[t=158] ROBOT 17 RECHARGE battery=43
+[t=158] REQUEST 5 ASSIGNED -> IN_PROGRESS
+[t=158] ROBOT 21 Travelling -> Performing
+[t=159] REQUEST 120 REPORTED loc=75 cat=SEARCH urgency=2
+[t=159] REQUEST 120 PENDING -> ASSIGNED robot=15
+[t=159] ROBOT 15 Available -> Travelling
+[t=159] ROBOT 10 MOVE 90 -> 103 battery=82
+[t=159] ROBOT 5 RECHARGE battery=130
+[t=159] ROBOT 17 RECHARGE battery=51
+[t=160] REQUEST 69 REPORTED loc=26 cat=MEDICAL urgency=5
+[t=160] REQUEST 69 PENDING -> ASSIGNED robot=11
+[t=160] ROBOT 11 Available -> Travelling
+[t=160] ROBOT 1 MOVE 35 -> 13 battery=90
+[t=160] ROBOT 10 MOVE 103 -> 104 battery=81
+[t=160] ROBOT 11 MOVE 112 -> 113 battery=106
+[t=160] REQUEST 45 ASSIGNED -> IN_PROGRESS
+[t=160] ROBOT 1 Travelling -> Performing
+[t=160] ROBOT 5 RECHARGE battery=138
+[t=160] ROBOT 17 RECHARGE battery=59
+[t=161] ROBOT 10 MOVE 104 -> 78 battery=79
+[t=161] ROBOT 10 MOVE 78 -> 110 battery=78
+[t=161] ROBOT 5 RECHARGE battery=146
+[t=161] ROBOT 17 RECHARGE battery=67
+[t=162] REQUEST 90 REPORTED loc=56 cat=FIRE urgency=2
+[t=162] REQUEST 90 PENDING -> ASSIGNED robot=7
+[t=162] ROBOT 7 Available -> Travelling
+[t=162] ROBOT 7 MOVE 45 -> 46 battery=111
+[t=162] ROBOT 11 MOVE 113 -> 107 battery=102
+[t=162] REQUEST 45 COMPLETED
+[t=162] ROBOT 1 Performing -> Available
+[t=162] ROBOT 5 RECHARGE battery=154
+[t=162] ROBOT 17 RECHARGE battery=75
+[t=163] ROBOT 10 MOVE 110 -> 111 battery=74
+[t=163] ROBOT 11 MOVE 107 -> 28 battery=100
+[t=163] ROBOT 15 MOVE 46 -> 75 battery=53
+[t=163] ROBOT 5 RECHARGE battery=162
+[t=163] REQUEST 30 ASSIGNED -> IN_PROGRESS
+[t=163] ROBOT 10 Travelling -> Performing
+[t=163] REQUEST 120 ASSIGNED -> IN_PROGRESS
+[t=163] ROBOT 15 Travelling -> Performing
+[t=163] ROBOT 17 RECHARGE battery=83
+[t=164] ROBOT 5 RECHARGE battery=170
+[t=164] REQUEST 120 COMPLETED
+[t=164] ROBOT 15 Performing -> Available
+[t=164] ROBOT 17 RECHARGE battery=91
+[t=165] REQUEST 42 REPORTED loc=83 cat=FIRE urgency=5
+[t=165] REQUEST 42 PENDING -> ASSIGNED robot=2
+[t=165] ROBOT 2 Available -> Travelling
+[t=165] ROBOT 7 MOVE 46 -> 56 battery=104
+[t=165] ROBOT 5 RECHARGE battery=178
+[t=165] REQUEST 90 ASSIGNED -> IN_PROGRESS
+[t=165] ROBOT 7 Travelling -> Performing
+[t=165] ROBOT 17 RECHARGE battery=99
+[t=165] REQUEST 5 COMPLETED
+[t=165] ROBOT 21 Performing -> Available
+[t=166] ROBOT 11 MOVE 28 -> 27 battery=93
+[t=166] ROBOT 5 RECHARGE battery=180
+[t=166] ROBOT 5 Recharging -> Available
+[t=166] ROBOT 17 RECHARGE battery=107
+[t=167] ROBOT 2 MOVE 84 -> 83 battery=131
+[t=167] REQUEST 42 ASSIGNED -> IN_PROGRESS
+[t=167] ROBOT 2 Travelling -> Performing
+[t=167] ROBOT 17 RECHARGE battery=115
+[t=168] REQUEST 43 REPORTED loc=36 cat=SUPPLY urgency=2
+[t=168] REQUEST 43 PENDING -> ASSIGNED robot=23
+[t=168] ROBOT 23 Available -> Travelling
+[t=168] REQUEST 30 COMPLETED
+[t=168] ROBOT 10 Performing -> Available
+[t=168] ROBOT 17 RECHARGE battery=120
+[t=168] ROBOT 17 Recharging -> Available
+[t=169] REQUEST 119 REPORTED loc=47 cat=SUPPLY urgency=2
+[t=169] REQUEST 119 PENDING -> ASSIGNED robot=18
+[t=169] ROBOT 18 Available -> Travelling
+[t=169] ROBOT 11 MOVE 27 -> 26 battery=88
+[t=169] ROBOT 18 MOVE 78 -> 104 battery=116
+[t=169] REQUEST 69 ASSIGNED -> IN_PROGRESS
+[t=169] ROBOT 11 Travelling -> Performing
+[t=170] ROBOT 18 MOVE 104 -> 103 battery=115
+[t=170] ROBOT 18 MOVE 103 -> 53 battery=114
+[t=170] ROBOT 23 MOVE 37 -> 36 battery=158
+[t=170] REQUEST 90 COMPLETED
+[t=170] ROBOT 7 Performing -> Available
+[t=170] REQUEST 43 ASSIGNED -> IN_PROGRESS
+[t=170] ROBOT 23 Travelling -> Performing
+[t=171] REQUEST 23 REPORTED loc=54 cat=SUPPLY urgency=4
+[t=171] REQUEST 23 PENDING -> ASSIGNED robot=10
+[t=171] ROBOT 10 Available -> Travelling
+[t=171] ROBOT 18 MOVE 53 -> 54 battery=113
+[t=172] REQUEST 6 REPORTED loc=43 cat=FIRE urgency=5
+[t=172] REQUEST 126 REPORTED loc=50 cat=FIRE urgency=3
+[t=172] REQUEST 6 PENDING -> ASSIGNED robot=20
+[t=172] ROBOT 20 Available -> Travelling
+[t=172] REQUEST 126 PENDING -> ASSIGNED robot=15
+[t=172] ROBOT 15 Available -> Travelling
+[t=172] ROBOT 10 MOVE 111 -> 110 battery=58
+[t=172] ROBOT 15 MOVE 75 -> 74 battery=47
+[t=172] ROBOT 18 MOVE 54 -> 55 battery=110
+[t=172] REQUEST 42 COMPLETED
+[t=172] ROBOT 2 Performing -> Available
+[t=172] REQUEST 69 COMPLETED
+[t=172] ROBOT 11 Performing -> Available
+[t=173] ROBOT 10 MOVE 110 -> 78 battery=57
+[t=174] ROBOT 10 MOVE 78 -> 104 battery=55
+[t=174] ROBOT 10 MOVE 104 -> 103 battery=54
+[t=174] REQUEST 43 COMPLETED
+[t=174] ROBOT 23 Performing -> Available
+[t=175] ROBOT 10 MOVE 103 -> 53 battery=53
+[t=175] ROBOT 10 MOVE 53 -> 54 battery=52
+[t=175] ROBOT 15 MOVE 74 -> 51 battery=41
+[t=175] ROBOT 18 MOVE 55 -> 47 battery=105
+[t=175] REQUEST 23 ASSIGNED -> IN_PROGRESS
+[t=175] ROBOT 10 Travelling -> Performing
+[t=175] REQUEST 119 ASSIGNED -> IN_PROGRESS
+[t=175] ROBOT 18 Travelling -> Performing
+[t=176] ROBOT 15 MOVE 51 -> 50 battery=39
+[t=176] ROBOT 20 MOVE 42 -> 43 battery=97
+[t=176] REQUEST 126 ASSIGNED -> IN_PROGRESS
+[t=176] ROBOT 15 Travelling -> Performing
+[t=176] REQUEST 6 ASSIGNED -> IN_PROGRESS
+[t=176] ROBOT 20 Travelling -> Performing
+[t=179] REQUEST 17 REPORTED loc=100 cat=MEDICAL urgency=4
+[t=179] REQUEST 17 PENDING -> ASSIGNED robot=6
+[t=179] ROBOT 6 Available -> Travelling
+[t=179] REQUEST 6 COMPLETED
+[t=179] ROBOT 20 Performing -> Available
+[t=180] REQUEST 140 REPORTED loc=29 cat=SEARCH urgency=4
+[t=180] REQUEST 140 PENDING -> ASSIGNED robot=24
+[t=180] ROBOT 24 Available -> Travelling
+[t=182] ROBOT 24 MOVE 61 -> 29 battery=127
+[t=182] REQUEST 23 COMPLETED
+[t=182] ROBOT 10 Performing -> Returning
+[t=182] ROBOT 10 REROUTE new_cost=3
+[t=182] REQUEST 119 COMPLETED
+[t=182] ROBOT 18 Performing -> Available
+[t=182] REQUEST 140 ASSIGNED -> IN_PROGRESS
+[t=182] ROBOT 24 Travelling -> Performing
+[t=183] ROBOT 6 MOVE 99 -> 100 battery=148
+[t=183] ROBOT 10 MOVE 54 -> 53 battery=35
+[t=183] ROBOT 10 MOVE 53 -> 103 battery=34
+[t=183] REQUEST 17 ASSIGNED -> IN_PROGRESS
+[t=183] ROBOT 6 Travelling -> Performing
+[t=183] REQUEST 126 COMPLETED
+[t=183] ROBOT 15 Performing -> Returning
+[t=183] ROBOT 15 REROUTE new_cost=9
+[t=184] REQUEST 29 REPORTED loc=94 cat=MEDICAL urgency=2
+[t=184] REQUEST 85 REPORTED loc=19 cat=MEDICAL urgency=3
+[t=184] REQUEST 85 PENDING -> ASSIGNED robot=21
+[t=184] ROBOT 21 Available -> Travelling
+[t=184] REQUEST 29 PENDING -> ASSIGNED robot=1
+[t=184] ROBOT 1 Available -> Travelling
+[t=184] ROBOT 1 MOVE 13 -> 12 battery=82
+[t=184] ROBOT 10 MOVE 103 -> 104 battery=33
+[t=184] ROBOT 15 MOVE 50 -> 51 battery=21
+[t=184] ROBOT 10 Returning -> Recharging
+[t=184] ROBOT 10 RECHARGE battery=41
+[t=185] ROBOT 15 MOVE 51 -> 52 battery=20
+[t=185] ROBOT 10 RECHARGE battery=49
+[t=186] ROBOT 21 MOVE 60 -> 59 battery=88
+[t=186] ROBOT 10 RECHARGE battery=57
+[t=187] EVENT STATION_DOWN loc=104
+[t=187] ROBOT 1 MOVE 12 -> 95 battery=76
+[t=187] ROBOT 15 MOVE 52 -> 53 battery=16
+[t=187] ROBOT 15 MOVE 53 -> 103 battery=15
+[t=187] ROBOT 21 MOVE 59 -> 104 battery=85
+[t=187] ROBOT 10 Recharging -> Available
+[t=187] REQUEST 140 COMPLETED
+[t=187] ROBOT 24 Performing -> Available
+[t=188] REQUEST 131 REPORTED loc=41 cat=SUPPLY urgency=1
+[t=188] REQUEST 131 PENDING -> ASSIGNED robot=3
+[t=188] ROBOT 3 Available -> Travelling
+[t=188] ROBOT 1 MOVE 95 -> 94 battery=74
+[t=188] ROBOT 3 MOVE 116 -> 68 battery=129
+[t=188] ROBOT 15 MOVE 103 -> 104 battery=14
+[t=188] ROBOT 21 MOVE 104 -> 105 battery=84
+[t=188] REQUEST 29 ASSIGNED -> IN_PROGRESS
+[t=188] ROBOT 1 Travelling -> Performing
+[t=188] REQUEST 17 COMPLETED
+[t=188] ROBOT 6 Performing -> Available
+[t=188] ROBOT 15 Returning -> Available
+[t=188] ROBOT 15 Available -> Returning
+[t=188] ROBOT 15 REROUTE new_cost=6
+[t=189] ROBOT 3 MOVE 68 -> 62 battery=127
+[t=189] ROBOT 15 MOVE 104 -> 103 battery=13
+[t=189] REQUEST 29 COMPLETED
+[t=189] ROBOT 1 Performing -> Available
+[t=190] ROBOT 3 MOVE 62 -> 63 battery=126
+[t=190] ROBOT 15 MOVE 103 -> 90 battery=11
+[t=190] ROBOT 15 MOVE 90 -> 89 battery=10
+[t=191] REQUEST 27 REPORTED loc=118 cat=SUPPLY urgency=5
+[t=191] REQUEST 27 PENDING -> ASSIGNED robot=20
+[t=191] ROBOT 20 Available -> Travelling
+[t=191] ROBOT 15 MOVE 89 -> 88 battery=8
+[t=191] ROBOT 21 MOVE 105 -> 19 battery=78
+[t=191] ROBOT 15 Returning -> Recharging
+[t=191] ROBOT 15 RECHARGE battery=16
+[t=191] REQUEST 85 ASSIGNED -> IN_PROGRESS
+[t=191] ROBOT 21 Travelling -> Performing
+[t=192] ROBOT 15 RECHARGE battery=24
+[t=193] REQUEST 98 REPORTED loc=56 cat=FIRE urgency=3
+[t=193] REQUEST 98 PENDING -> ASSIGNED robot=7
+[t=193] ROBOT 7 Available -> Travelling
+[t=193] ROBOT 3 MOVE 63 -> 41 battery=120
+[t=193] ROBOT 20 MOVE 43 -> 117 battery=83
+[t=193] REQUEST 131 ASSIGNED -> IN_PROGRESS
+[t=193] ROBOT 3 Travelling -> Performing
+[t=193] REQUEST 98 ASSIGNED -> IN_PROGRESS
+[t=193] ROBOT 7 Travelling -> Performing
+[t=193] ROBOT 15 RECHARGE battery=32
+[t=194] REQUEST 31 REPORTED loc=48 cat=SUPPLY urgency=1
+[t=194] REQUEST 39 REPORTED loc=116 cat=SUPPLY urgency=1
+[t=194] REQUEST 31 PENDING -> ASSIGNED robot=18
+[t=194] ROBOT 18 Available -> Travelling
+[t=194] REQUEST 39 PENDING -> ASSIGNED robot=10
+[t=194] ROBOT 10 Available -> Travelling
+[t=194] ROBOT 10 MOVE 104 -> 105 battery=56
+[t=194] ROBOT 10 MOVE 105 -> 17 battery=55
+[t=194] ROBOT 20 MOVE 117 -> 118 battery=81
+[t=194] ROBOT 15 RECHARGE battery=40
+[t=194] REQUEST 27 ASSIGNED -> IN_PROGRESS
+[t=194] ROBOT 20 Travelling -> Performing
+[t=195] ROBOT 18 MOVE 47 -> 48 battery=85
+[t=195] REQUEST 131 COMPLETED
+[t=195] ROBOT 3 Performing -> Available
+[t=195] ROBOT 15 RECHARGE battery=48
+[t=195] REQUEST 31 ASSIGNED -> IN_PROGRESS
+[t=195] ROBOT 18 Travelling -> Performing
+[t=196] ROBOT 15 RECHARGE battery=56
+[t=196] REQUEST 85 COMPLETED
+[t=196] ROBOT 21 Performing -> Available
+[t=197] ROBOT 15 RECHARGE battery=64
+[t=198] REQUEST 94 REPORTED loc=27 cat=FIRE urgency=4
+[t=198] REQUEST 94 PENDING -> ASSIGNED robot=17
+[t=198] ROBOT 17 Available -> Travelling
+[t=198] ROBOT 10 MOVE 17 -> 116 battery=48
+[t=198] ROBOT 17 MOVE 24 -> 25 battery=118
+[t=198] REQUEST 39 ASSIGNED -> IN_PROGRESS
+[t=198] ROBOT 10 Travelling -> Performing
+[t=198] ROBOT 15 RECHARGE battery=72
+[t=199] REQUEST 51 REPORTED loc=54 cat=SUPPLY urgency=1
+[t=199] REQUEST 51 PENDING -> ASSIGNED robot=5
+[t=199] ROBOT 5 Available -> Travelling
+[t=199] REQUEST 98 COMPLETED
+[t=199] ROBOT 7 Performing -> Available
+[t=199] ROBOT 15 RECHARGE battery=80
+[t=199] REQUEST 27 COMPLETED
+[t=199] ROBOT 20 Performing -> Available
+[t=200] ROBOT 15 RECHARGE battery=88
+[t=200] REQUEST 31 COMPLETED
+[t=200] ROBOT 18 Performing -> Available
+[t=201] ROBOT 17 MOVE 25 -> 26 battery=112
+[t=201] REQUEST 39 COMPLETED
+[t=201] ROBOT 10 Performing -> Available
+[t=201] ROBOT 15 RECHARGE battery=96
+[t=202] ROBOT 15 RECHARGE battery=104
+[t=203] REQUEST 97 REPORTED loc=17 cat=MEDICAL urgency=1
+[t=203] REQUEST 97 PENDING -> ASSIGNED robot=10
+[t=203] ROBOT 10 Available -> Travelling
+[t=203] ROBOT 5 MOVE 112 -> 103 battery=171
+[t=203] ROBOT 5 MOVE 103 -> 53 battery=170
+[t=203] ROBOT 15 RECHARGE battery=112
+[t=204] ROBOT 5 MOVE 53 -> 54 battery=169
+[t=204] ROBOT 17 MOVE 26 -> 27 battery=107
+[t=204] REQUEST 51 ASSIGNED -> IN_PROGRESS
+[t=204] ROBOT 5 Travelling -> Performing
+[t=204] ROBOT 15 RECHARGE battery=120
+[t=204] REQUEST 94 ASSIGNED -> IN_PROGRESS
+[t=204] ROBOT 17 Travelling -> Performing
+[t=205] ROBOT 15 RECHARGE battery=128
+[t=206] ROBOT 10 MOVE 116 -> 17 battery=33
+[t=206] REQUEST 51 COMPLETED
+[t=206] ROBOT 5 Performing -> Available
+[t=206] REQUEST 97 ASSIGNED -> IN_PROGRESS
+[t=206] ROBOT 10 Travelling -> Performing
+[t=206] ROBOT 15 RECHARGE battery=136
+[t=207] REQUEST 103 REPORTED loc=98 cat=SUPPLY urgency=3
+[t=207] REQUEST 103 PENDING -> ASSIGNED robot=5
+[t=207] ROBOT 5 Available -> Travelling
+[t=207] ROBOT 5 MOVE 54 -> 53 battery=162
+[t=207] ROBOT 5 MOVE 53 -> 103 battery=161
+[t=207] ROBOT 15 RECHARGE battery=144
+[t=208] ROBOT 5 MOVE 103 -> 104 battery=160
+[t=208] ROBOT 15 RECHARGE battery=152
+[t=209] REQUEST 7 REPORTED loc=118 cat=SUPPLY urgency=1
+[t=209] REQUEST 7 PENDING -> ASSIGNED robot=20
+[t=209] ROBOT 20 Available -> Travelling
+[t=209] ROBOT 5 MOVE 104 -> 78 battery=158
+[t=209] ROBOT 5 MOVE 78 -> 110 battery=157
+[t=209] REQUEST 97 COMPLETED
+[t=209] ROBOT 10 Performing -> Returning
+[t=209] ROBOT 10 REROUTE new_cost=8
+[t=209] ROBOT 15 RECHARGE battery=160
+[t=209] ROBOT 15 Recharging -> Available
+[t=209] REQUEST 94 COMPLETED
+[t=209] ROBOT 17 Performing -> Available
+[t=209] REQUEST 7 ASSIGNED -> IN_PROGRESS
+[t=209] ROBOT 20 Travelling -> Performing
+[t=211] ROBOT 5 MOVE 110 -> 109 battery=154
+[t=213] ROBOT 10 MOVE 17 -> 16 battery=17
+[t=213] ROBOT 10 Returning -> Recharging
+[t=213] ROBOT 10 RECHARGE battery=25
+[t=214] EVENT UNBLOCK conn=135
+[t=214] ROBOT 10 RECHARGE battery=33
+[t=214] REQUEST 7 COMPLETED
+[t=214] ROBOT 20 Performing -> Available
+[t=215] ROBOT 5 MOVE 109 -> 98 battery=146
+[t=215] REQUEST 103 ASSIGNED -> IN_PROGRESS
+[t=215] ROBOT 5 Travelling -> Performing
+[t=215] ROBOT 10 RECHARGE battery=41
+[t=216] ROBOT 10 RECHARGE battery=49
+[t=217] REQUEST 132 REPORTED loc=27 cat=SEARCH urgency=2
+[t=217] REQUEST 132 PENDING -> ASSIGNED robot=24
+[t=217] ROBOT 24 Available -> Travelling
+[t=217] ROBOT 10 RECHARGE battery=57
+[t=218] REQUEST 72 REPORTED loc=114 cat=SEARCH urgency=1
+[t=218] REQUEST 72 PENDING -> ASSIGNED robot=19
+[t=218] ROBOT 19 Available -> Travelling
+[t=218] ROBOT 19 MOVE 69 -> 70 battery=124
+[t=218] ROBOT 24 MOVE 29 -> 28 battery=112
+[t=218] ROBOT 10 RECHARGE battery=65
+[t=219] ROBOT 19 MOVE 70 -> 17 battery=122
+[t=219] ROBOT 19 MOVE 17 -> 105 battery=121
+[t=219] ROBOT 10 RECHARGE battery=73
+[t=220] ROBOT 10 RECHARGE battery=81
+[t=221] ROBOT 24 MOVE 28 -> 27 battery=105
+[t=221] ROBOT 10 RECHARGE battery=89
+[t=221] REQUEST 132 ASSIGNED -> IN_PROGRESS
+[t=221] ROBOT 24 Travelling -> Performing
+[t=222] ROBOT 19 MOVE 105 -> 114 battery=115
+[t=222] REQUEST 103 COMPLETED
+[t=222] ROBOT 5 Performing -> Available
+[t=222] ROBOT 10 RECHARGE battery=97
+[t=222] REQUEST 72 ASSIGNED -> IN_PROGRESS
+[t=222] ROBOT 19 Travelling -> Performing
+[t=223] ROBOT 10 RECHARGE battery=105
+[t=224] ROBOT 10 RECHARGE battery=113
+[t=225] ROBOT 10 RECHARGE battery=121
+[t=226] ROBOT 10 RECHARGE battery=129
+[t=226] REQUEST 72 COMPLETED
+[t=226] ROBOT 19 Performing -> Available
+[t=227] REQUEST 121 REPORTED loc=94 cat=MEDICAL urgency=1
+[t=227] REQUEST 121 PENDING -> ASSIGNED robot=1
+[t=227] ROBOT 1 Available -> Travelling
+[t=227] REQUEST 121 ASSIGNED -> IN_PROGRESS
+[t=227] ROBOT 1 Travelling -> Performing
+[t=227] ROBOT 10 RECHARGE battery=137
+[t=228] REQUEST 92 REPORTED loc=112 cat=SEARCH urgency=4
+[t=228] REQUEST 92 PENDING -> ASSIGNED robot=19
+[t=228] ROBOT 19 Available -> Travelling
+[t=228] ROBOT 10 RECHARGE battery=145
+[t=228] REQUEST 132 COMPLETED
+[t=228] ROBOT 24 Performing -> Available
+[t=229] ROBOT 19 MOVE 114 -> 113 battery=101
+[t=229] ROBOT 10 RECHARGE battery=153
+[t=230] ROBOT 19 MOVE 113 -> 112 battery=100
+[t=230] REQUEST 121 COMPLETED
+[t=230] ROBOT 1 Performing -> Available
+[t=230] ROBOT 10 RECHARGE battery=161
+[t=230] REQUEST 92 ASSIGNED -> IN_PROGRESS
+[t=230] ROBOT 19 Travelling -> Performing
+[t=231] ROBOT 10 RECHARGE battery=169
+[t=232] ROBOT 10 RECHARGE battery=177
+[t=232] REQUEST 92 COMPLETED
+[t=232] ROBOT 19 Performing -> Available
+[t=233] ROBOT 10 RECHARGE battery=185
+[t=234] ROBOT 10 RECHARGE battery=193
+[t=235] ROBOT 10 RECHARGE battery=200
+[t=235] ROBOT 10 Recharging -> Available
+[t=237] EVENT STATION_DOWN loc=88
+[t=240] REQUEST 128 REPORTED loc=5 cat=SEARCH urgency=1
+[t=240] REQUEST 128 PENDING -> ASSIGNED robot=19
+[t=240] ROBOT 19 Available -> Travelling
+[t=240] ROBOT 19 MOVE 112 -> 113 battery=93
+[t=240] ROBOT 19 MOVE 113 -> 5 battery=92
+[t=240] REQUEST 128 ASSIGNED -> IN_PROGRESS
+[t=240] ROBOT 19 Travelling -> Performing
+[t=246] REQUEST 87 REPORTED loc=80 cat=SUPPLY urgency=2
+[t=246] REQUEST 115 REPORTED loc=39 cat=SUPPLY urgency=2
+[t=246] REQUEST 87 PENDING -> ASSIGNED robot=15
+[t=246] ROBOT 15 Available -> Travelling
+[t=246] REQUEST 115 PENDING -> ASSIGNED robot=3
+[t=246] ROBOT 3 Available -> Travelling
+[t=246] ROBOT 15 MOVE 88 -> 87 battery=159
+[t=246] ROBOT 15 MOVE 87 -> 81 battery=158
+[t=247] ROBOT 15 MOVE 81 -> 80 battery=157
+[t=247] REQUEST 87 ASSIGNED -> IN_PROGRESS
+[t=247] ROBOT 15 Travelling -> Performing
+[t=247] REQUEST 128 COMPLETED
+[t=247] ROBOT 19 Performing -> Available
+[t=248] ROBOT 3 MOVE 41 -> 40 battery=109
+[t=248] REQUEST 87 COMPLETED
+[t=248] ROBOT 15 Performing -> Available
+[t=250] ROBOT 3 MOVE 40 -> 39 battery=104
+[t=250] REQUEST 115 ASSIGNED -> IN_PROGRESS
+[t=250] ROBOT 3 Travelling -> Performing
+[t=254] EVENT STATION_UP loc=88
+[t=255] REQUEST 26 REPORTED loc=91 cat=FIRE urgency=5
+[t=255] REQUEST 61 REPORTED loc=80 cat=MEDICAL urgency=4
+[t=255] REQUEST 26 PENDING -> ASSIGNED robot=2
+[t=255] ROBOT 2 Available -> Travelling
+[t=255] REQUEST 61 PENDING -> ASSIGNED robot=15
+[t=255] ROBOT 15 Available -> Travelling
+[t=255] REQUEST 61 ASSIGNED -> IN_PROGRESS
+[t=255] ROBOT 15 Travelling -> Performing
+[t=256] EVENT STATION_UP loc=16
+[t=256] REQUEST 134 REPORTED loc=80 cat=FIRE urgency=5
+[t=256] REQUEST 134 PENDING -> ASSIGNED robot=7
+[t=256] ROBOT 7 Available -> Travelling
+[t=256] ROBOT 2 MOVE 83 -> 90 battery=116
+[t=256] ROBOT 7 MOVE 56 -> 87 battery=76
+[t=257] ROBOT 2 MOVE 90 -> 91 battery=114
+[t=257] ROBOT 7 MOVE 87 -> 81 battery=75
+[t=257] ROBOT 7 MOVE 81 -> 80 battery=74
+[t=257] REQUEST 26 ASSIGNED -> IN_PROGRESS
+[t=257] ROBOT 2 Travelling -> Performing
+[t=257] REQUEST 115 COMPLETED
+[t=257] ROBOT 3 Performing -> Available
+[t=257] REQUEST 134 ASSIGNED -> IN_PROGRESS
+[t=257] ROBOT 7 Travelling -> Performing
+[t=257] REQUEST 61 COMPLETED
+[t=257] ROBOT 15 Performing -> Available
+[t=260] REQUEST 134 COMPLETED
+[t=260] ROBOT 7 Performing -> Available
+[t=261] REQUEST 26 COMPLETED
+[t=261] ROBOT 2 Performing -> Available
+[t=264] REQUEST 78 REPORTED loc=69 cat=FIRE urgency=1
+[t=264] REQUEST 78 PENDING -> ASSIGNED robot=20
+[t=264] ROBOT 20 Available -> Travelling
+[t=264] ROBOT 20 MOVE 118 -> 119 battery=56
+[t=265] ROBOT 20 MOVE 119 -> 69 battery=53
+[t=265] REQUEST 78 ASSIGNED -> IN_PROGRESS
+[t=265] ROBOT 20 Travelling -> Performing
+[t=268] REQUEST 78 COMPLETED
+[t=268] ROBOT 20 Performing -> Available
+[t=269] REQUEST 65 REPORTED loc=1 cat=MEDICAL urgency=3
+[t=269] REQUEST 130 REPORTED loc=60 cat=FIRE urgency=3
+[t=269] REQUEST 65 PENDING -> ASSIGNED robot=20
+[t=269] ROBOT 20 Available -> Travelling
+[t=269] REQUEST 130 PENDING -> ASSIGNED robot=7
+[t=269] ROBOT 7 Available -> Travelling
+[t=270] ROBOT 20 MOVE 69 -> 8 battery=42
+[t=270] ROBOT 20 MOVE 8 -> 9 battery=41
+[t=271] REQUEST 37 REPORTED loc=26 cat=MEDICAL urgency=5
+[t=271] REQUEST 74 REPORTED loc=44 cat=FIRE urgency=1
+[t=271] REQUEST 37 PENDING -> ASSIGNED robot=11
+[t=271] ROBOT 11 Available -> Travelling
+[t=271] REQUEST 74 PENDING -> ASSIGNED robot=15
+[t=271] ROBOT 15 Available -> Travelling
+[t=271] ROBOT 15 MOVE 80 -> 81 battery=146
+[t=271] ROBOT 15 MOVE 81 -> 87 battery=145
+[t=271] ROBOT 20 MOVE 9 -> 2 battery=39
+[t=271] REQUEST 37 ASSIGNED -> IN_PROGRESS
+[t=271] ROBOT 11 Travelling -> Performing
+[t=272] ROBOT 7 MOVE 80 -> 59 battery=59
+[t=272] ROBOT 15 MOVE 87 -> 56 battery=143
+[t=274] ROBOT 7 MOVE 59 -> 60 battery=54
+[t=274] ROBOT 20 MOVE 2 -> 1 battery=33
+[t=274] REQUEST 130 ASSIGNED -> IN_PROGRESS
+[t=274] ROBOT 7 Travelling -> Performing
+[t=274] REQUEST 37 COMPLETED
+[t=274] ROBOT 11 Performing -> Available
+[t=274] REQUEST 65 ASSIGNED -> IN_PROGRESS
+[t=274] ROBOT 20 Travelling -> Performing
+[t=275] REQUEST 130 COMPLETED
+[t=275] ROBOT 7 Performing -> Available
+[t=276] ROBOT 15 MOVE 56 -> 46 battery=136
+[t=276] ROBOT 15 MOVE 46 -> 45 battery=135
+[t=276] REQUEST 65 COMPLETED
+[t=276] ROBOT 20 Performing -> Returning
+[t=276] ROBOT 20 REROUTE new_cost=12
+[t=278] EVENT BLOCK conn=183
+[t=278] ROBOT 15 MOVE 45 -> 44 battery=132
+[t=278] REQUEST 74 ASSIGNED -> IN_PROGRESS
+[t=278] ROBOT 15 Travelling -> Performing
+[t=279] REQUEST 81 REPORTED loc=66 cat=MEDICAL urgency=2
+[t=279] REQUEST 81 PENDING -> ASSIGNED robot=1
+[t=279] ROBOT 1 Available -> Travelling
+[t=279] ROBOT 20 MOVE 1 -> 2 battery=21
+[t=280] ROBOT 20 MOVE 2 -> 9 battery=19
+[t=282] ROBOT 1 MOVE 94 -> 65 battery=54
+[t=282] ROBOT 20 MOVE 9 -> 48 battery=15
+[t=282] ROBOT 20 Returning -> Recharging
+[t=282] ROBOT 20 RECHARGE battery=23
+[t=283] ROBOT 1 MOVE 65 -> 66 battery=52
+[t=283] REQUEST 81 ASSIGNED -> IN_PROGRESS
+[t=283] ROBOT 1 Travelling -> Performing
+[t=283] REQUEST 74 COMPLETED
+[t=283] ROBOT 15 Performing -> Available
+[t=283] ROBOT 20 RECHARGE battery=31
+[t=284] REQUEST 28 REPORTED loc=109 cat=SEARCH urgency=4
+[t=284] REQUEST 28 PENDING -> ASSIGNED robot=5
+[t=284] ROBOT 5 Available -> Travelling
+[t=284] ROBOT 20 RECHARGE battery=39
+[t=285] ROBOT 20 RECHARGE battery=47
+[t=286] ROBOT 20 RECHARGE battery=55
+[t=287] EVENT UNBLOCK conn=203
+[t=287] ROBOT 5 MOVE 98 -> 109 battery=122
+[t=287] REQUEST 28 ASSIGNED -> IN_PROGRESS
+[t=287] ROBOT 5 Travelling -> Performing
+[t=287] ROBOT 20 RECHARGE battery=63
+[t=288] REQUEST 28 COMPLETED
+[t=288] ROBOT 5 Performing -> Available
+[t=288] ROBOT 20 RECHARGE battery=71
+[t=289] EVENT STATION_UP loc=56
+[t=289] ROBOT 20 RECHARGE battery=79
+[t=290] REQUEST 81 COMPLETED
+[t=290] ROBOT 1 Performing -> Available
+[t=290] ROBOT 20 RECHARGE battery=87
+[t=291] REQUEST 59 REPORTED loc=1 cat=SUPPLY urgency=3
+[t=291] REQUEST 59 PENDING -> ASSIGNED robot=18
+[t=291] ROBOT 18 Available -> Travelling
+[t=291] ROBOT 20 RECHARGE battery=95
+[t=292] REQUEST 104 REPORTED loc=46 cat=SEARCH urgency=5
+[t=292] REQUEST 104 PENDING -> ASSIGNED robot=15
+[t=292] ROBOT 15 Available -> Travelling
+[t=292] ROBOT 18 MOVE 48 -> 9 battery=69
+[t=292] ROBOT 20 RECHARGE battery=103
+[t=293] ROBOT 15 MOVE 44 -> 45 battery=117
+[t=293] ROBOT 15 MOVE 45 -> 46 battery=116
+[t=293] ROBOT 18 MOVE 9 -> 2 battery=67
+[t=293] REQUEST 104 ASSIGNED -> IN_PROGRESS
+[t=293] ROBOT 15 Travelling -> Performing
+[t=293] ROBOT 20 RECHARGE battery=111
+[t=294] ROBOT 20 RECHARGE battery=119
+[t=295] ROBOT 20 RECHARGE battery=127
+[t=296] ROBOT 18 MOVE 2 -> 1 battery=61
+[t=296] REQUEST 59 ASSIGNED -> IN_PROGRESS
+[t=296] ROBOT 18 Travelling -> Performing
+[t=296] ROBOT 20 RECHARGE battery=135
+[t=297] REQUEST 16 REPORTED loc=90 cat=SEARCH urgency=4
+[t=297] REQUEST 16 PENDING -> ASSIGNED robot=5
+[t=297] ROBOT 5 Available -> Travelling
+[t=297] ROBOT 20 RECHARGE battery=143
+[t=298] ROBOT 5 MOVE 109 -> 110 battery=115
+[t=298] ROBOT 5 MOVE 110 -> 78 battery=114
+[t=298] REQUEST 104 COMPLETED
+[t=298] ROBOT 15 Performing -> Available
+[t=298] REQUEST 59 COMPLETED
+[t=298] ROBOT 18 Performing -> Available
+[t=298] ROBOT 20 RECHARGE battery=151
+[t=299] ROBOT 5 MOVE 78 -> 104 battery=112
+[t=299] ROBOT 20 RECHARGE battery=159
+[t=300] ROBOT 5 MOVE 104 -> 103 battery=111
+[t=300] ROBOT 20 RECHARGE battery=160
+[t=300] ROBOT 20 Recharging -> Available
+[t=301] ROBOT 5 MOVE 103 -> 90 battery=109
+[t=301] REQUEST 16 ASSIGNED -> IN_PROGRESS
+[t=301] ROBOT 5 Travelling -> Performing
+[t=304] REQUEST 16 COMPLETED
+[t=304] ROBOT 5 Performing -> Available
+[t=305] EVENT STATION_DOWN loc=120
+[t=305] REQUEST 117 REPORTED loc=35 cat=MEDICAL urgency=2
+[t=305] REQUEST 117 PENDING -> ASSIGNED robot=5
+[t=305] ROBOT 5 Available -> Travelling
+[t=305] ROBOT 5 MOVE 90 -> 8 battery=99
+[t=306] ROBOT 5 MOVE 8 -> 9 battery=98
+[t=307] REQUEST 66 REPORTED loc=66 cat=FIRE urgency=5
+[t=307] REQUEST 66 PENDING -> ASSIGNED robot=17
+[t=307] ROBOT 17 Available -> Travelling
+[t=307] ROBOT 5 MOVE 9 -> 2 battery=96
+[t=309] ROBOT 5 MOVE 2 -> 34 battery=91
+[t=309] ROBOT 17 MOVE 27 -> 66 battery=90
+[t=309] REQUEST 66 ASSIGNED -> IN_PROGRESS
+[t=309] ROBOT 17 Travelling -> Performing
+[t=310] ROBOT 5 MOVE 34 -> 35 battery=90
+[t=310] REQUEST 117 ASSIGNED -> IN_PROGRESS
+[t=310] ROBOT 5 Travelling -> Performing
+[t=311] REQUEST 66 COMPLETED
+[t=311] ROBOT 17 Performing -> Available
+[t=313] REQUEST 18 REPORTED loc=86 cat=FIRE urgency=4
+[t=313] REQUEST 18 PENDING -> ASSIGNED robot=2
+[t=313] ROBOT 2 Available -> Travelling
+[t=313] ROBOT 2 MOVE 91 -> 90 battery=102
+[t=314] ROBOT 2 MOVE 90 -> 89 battery=101
+[t=314] REQUEST 117 COMPLETED
+[t=314] ROBOT 5 Performing -> Available
+[t=315] ROBOT 2 MOVE 89 -> 88 battery=99
+[t=315] ROBOT 2 MOVE 88 -> 87 battery=98
+[t=317] ROBOT 2 MOVE 87 -> 86 battery=95
+[t=317] REQUEST 18 ASSIGNED -> IN_PROGRESS
+[t=317] ROBOT 2 Travelling -> Performing
+[t=323] REQUEST 18 COMPLETED
+[t=323] ROBOT 2 Performing -> Available
+[t=326] REQUEST 10 REPORTED loc=40 cat=FIRE urgency=4
+[t=326] REQUEST 48 REPORTED loc=42 cat=SEARCH urgency=2
+[t=326] REQUEST 10 PENDING -> ASSIGNED robot=15
+[t=326] ROBOT 15 Available -> Travelling
+[t=326] REQUEST 48 PENDING -> ASSIGNED robot=20
+[t=326] ROBOT 20 Available -> Travelling
+[t=328] ROBOT 20 MOVE 48 -> 49 battery=154
+[t=329] REQUEST 138 REPORTED loc=103 cat=FIRE urgency=5
+[t=329] REQUEST 138 PENDING -> ASSIGNED robot=2
+[t=329] ROBOT 2 Available -> Travelling
+[t=330] ROBOT 2 MOVE 86 -> 87 battery=78
+[t=330] ROBOT 2 MOVE 87 -> 88 battery=77
+[t=330] ROBOT 15 MOVE 46 -> 75 battery=95
+[t=331] ROBOT 2 MOVE 88 -> 89 battery=75
+[t=331] ROBOT 20 MOVE 49 -> 42 battery=148
+[t=331] REQUEST 48 ASSIGNED -> IN_PROGRESS
+[t=331] ROBOT 20 Travelling -> Performing
+[t=332] REQUEST 108 REPORTED loc=64 cat=SEARCH urgency=5
+[t=332] REQUEST 108 PENDING -> ASSIGNED robot=5
+[t=332] ROBOT 5 Available -> Travelling
+[t=332] ROBOT 2 MOVE 89 -> 90 battery=74
+[t=332] ROBOT 5 MOVE 35 -> 34 battery=79
+[t=332] ROBOT 15 MOVE 75 -> 40 battery=91
+[t=332] REQUEST 10 ASSIGNED -> IN_PROGRESS
+[t=332] ROBOT 15 Travelling -> Performing
+[t=333] REQUEST 19 REPORTED loc=76 cat=SUPPLY urgency=2
+[t=333] REQUEST 19 PENDING -> ASSIGNED robot=8
+[t=333] ROBOT 8 Available -> Travelling
+[t=333] ROBOT 2 MOVE 90 -> 103 battery=72
+[t=333] ROBOT 8 MOVE 74 -> 75 battery=125
+[t=333] REQUEST 138 ASSIGNED -> IN_PROGRESS
+[t=333] ROBOT 2 Travelling -> Performing
+[t=334] ROBOT 5 MOVE 34 -> 62 battery=74
+[t=335] REQUEST 15 REPORTED loc=19 cat=SUPPLY urgency=3
+[t=335] REQUEST 83 REPORTED loc=23 cat=SUPPLY urgency=4
+[t=335] REQUEST 83 PENDING -> ASSIGNED robot=10
+[t=335] ROBOT 10 Available -> Travelling
+[t=335] REQUEST 15 PENDING -> ASSIGNED robot=13
+[t=335] ROBOT 13 Available -> Travelling
+[t=335] ROBOT 5 MOVE 62 -> 63 battery=73
+[t=335] ROBOT 8 MOVE 75 -> 76 battery=122
+[t=335] ROBOT 13 MOVE 112 -> 113 battery=95
+[t=335] ROBOT 13 MOVE 113 -> 5 battery=94
+[t=335] REQUEST 19 ASSIGNED -> IN_PROGRESS
+[t=335] ROBOT 8 Travelling -> Performing
+[t=335] REQUEST 10 COMPLETED
+[t=335] ROBOT 15 Performing -> Available
+[t=336] REQUEST 54 REPORTED loc=93 cat=FIRE urgency=5
+[t=336] REQUEST 75 REPORTED loc=26 cat=SUPPLY urgency=3
+[t=336] REQUEST 54 PENDING -> ASSIGNED robot=22
+[t=336] ROBOT 22 Available -> Travelling
+[t=336] REQUEST 75 PENDING -> ASSIGNED robot=23
+[t=336] ROBOT 23 Available -> Travelling
+[t=336] ROBOT 5 MOVE 63 -> 64 battery=71
+[t=336] REQUEST 108 ASSIGNED -> IN_PROGRESS
+[t=336] ROBOT 5 Travelling -> Performing
+[t=336] REQUEST 19 COMPLETED
+[t=336] ROBOT 8 Performing -> Available
+[t=336] REQUEST 48 COMPLETED
+[t=336] ROBOT 20 Performing -> Available
+[t=337] ROBOT 10 MOVE 16 -> 24 battery=194
+[t=337] REQUEST 108 COMPLETED
+[t=337] ROBOT 5 Performing -> Available
+[t=338] REQUEST 70 REPORTED loc=73 cat=FIRE urgency=3
+[t=338] REQUEST 70 PENDING -> ASSIGNED robot=5
+[t=338] ROBOT 5 Available -> Travelling
+[t=338] ROBOT 5 MOVE 64 -> 63 battery=65
+[t=338] ROBOT 10 MOVE 24 -> 23 battery=193
+[t=338] ROBOT 22 MOVE 96 -> 94 battery=80
+[t=338] ROBOT 23 MOVE 36 -> 37 battery=142
+[t=338] REQUEST 83 ASSIGNED -> IN_PROGRESS
+[t=338] ROBOT 10 Travelling -> Performing
+[t=339] REQUEST 99 REPORTED loc=1 cat=SUPPLY urgency=2
+[t=339] REQUEST 99 PENDING -> ASSIGNED robot=18
+[t=339] ROBOT 18 Available -> Travelling
+[t=339] ROBOT 22 MOVE 94 -> 93 battery=78
+[t=339] REQUEST 138 COMPLETED
+[t=339] ROBOT 2 Performing -> Available
+[t=339] REQUEST 99 ASSIGNED -> IN_PROGRESS
+[t=339] ROBOT 18 Travelling -> Performing
+[t=339] REQUEST 54 ASSIGNED -> IN_PROGRESS
+[t=339] ROBOT 22 Travelling -> Performing
+[t=340] ROBOT 13 MOVE 5 -> 20 battery=85
+[t=342] ROBOT 5 MOVE 63 -> 73 battery=58
+[t=342] ROBOT 13 MOVE 20 -> 19 battery=80
+[t=342] REQUEST 70 ASSIGNED -> IN_PROGRESS
+[t=342] ROBOT 5 Travelling -> Performing
+[t=342] REQUEST 83 COMPLETED
+[t=342] ROBOT 10 Performing -> Available
+[t=342] REQUEST 15 ASSIGNED -> IN_PROGRESS
+[t=342] ROBOT 13 Travelling -> Performing
+[t=343] REQUEST 8 REPORTED loc=19 cat=SEARCH urgency=4
+[t=343] REQUEST 8 PENDING -> ASSIGNED robot=19
+[t=343] ROBOT 19 Available -> Travelling
+[t=343] ROBOT 23 MOVE 37 -> 26 battery=133
+[t=343] REQUEST 15 COMPLETED
+[t=343] ROBOT 13 Performing -> Available
+[t=343] REQUEST 75 ASSIGNED -> IN_PROGRESS
+[t=343] ROBOT 23 Travelling -> Performing
+[t=345] REQUEST 99 COMPLETED
+[t=345] ROBOT 18 Performing -> Available
+[t=345] REQUEST 54 COMPLETED
+[t=345] ROBOT 22 Performing -> Available
+[t=346] REQUEST 75 COMPLETED
+[t=346] ROBOT 23 Performing -> Available
+[t=347] ROBOT 19 MOVE 5 -> 20 battery=67
+[t=347] REQUEST 70 COMPLETED
+[t=347] ROBOT 5 Performing -> Available
+[t=349] REQUEST 71 REPORTED loc=86 cat=SUPPLY urgency=3
+[t=349] REQUEST 71 PENDING -> ASSIGNED robot=18
+[t=349] ROBOT 18 Available -> Travelling
+[t=349] ROBOT 19 MOVE 20 -> 19 battery=62
+[t=349] REQUEST 8 ASSIGNED -> IN_PROGRESS
+[t=349] ROBOT 19 Travelling -> Performing
+[t=350] REQUEST 1 REPORTED loc=104 cat=MEDICAL urgency=5
+[t=350] REQUEST 1 PENDING -> ASSIGNED robot=21
+[t=350] ROBOT 21 Available -> Travelling
+[t=352] ROBOT 18 MOVE 1 -> 86 battery=33
+[t=352] ROBOT 21 MOVE 19 -> 105 battery=60
+[t=352] REQUEST 71 ASSIGNED -> IN_PROGRESS
+[t=352] ROBOT 18 Travelling -> Performing
+[t=352] REQUEST 8 COMPLETED
+[t=352] ROBOT 19 Performing -> Available
+[t=353] ROBOT 21 MOVE 105 -> 104 battery=59
+[t=353] REQUEST 1 ASSIGNED -> IN_PROGRESS
+[t=353] ROBOT 21 Travelling -> Performing
+[t=356] REQUEST 1 COMPLETED
+[t=356] ROBOT 21 Performing -> Available
+[t=358] REQUEST 63 REPORTED loc=53 cat=SUPPLY urgency=1
+[t=358] REQUEST 80 REPORTED loc=27 cat=SEARCH urgency=5
+[t=358] REQUEST 80 PENDING -> ASSIGNED robot=24
+[t=358] ROBOT 24 Available -> Travelling
+[t=358] REQUEST 63 PENDING -> ASSIGNED robot=5
+[t=358] ROBOT 5 Available -> Travelling
+[t=358] REQUEST 71 COMPLETED
+[t=358] ROBOT 18 Performing -> Returning
+[t=358] ROBOT 18 REROUTE new_cost=4
+[t=358] REQUEST 80 ASSIGNED -> IN_PROGRESS
+[t=358] ROBOT 24 Travelling -> Performing
+[t=359] ROBOT 5 MOVE 73 -> 72 battery=43
+[t=360] ROBOT 18 MOVE 86 -> 87 battery=16
+[t=360] ROBOT 18 MOVE 87 -> 88 battery=15
+[t=360] ROBOT 18 Returning -> Recharging
+[t=360] ROBOT 18 RECHARGE battery=23
+[t=360] REQUEST 80 COMPLETED
+[t=360] ROBOT 24 Performing -> Available
+[t=361] ROBOT 5 MOVE 72 -> 103 battery=38
+[t=361] ROBOT 18 RECHARGE battery=31
+[t=362] ROBOT 5 MOVE 103 -> 53 battery=37
+[t=362] REQUEST 63 ASSIGNED -> IN_PROGRESS
+[t=362] ROBOT 5 Travelling -> Performing
+[t=362] ROBOT 18 RECHARGE battery=39
+[t=363] ROBOT 18 RECHARGE battery=47
+[t=364] ROBOT 18 RECHARGE battery=55
+[t=365] EVENT SET_URGENCY req=88 urgency=5
+[t=365] REQUEST 36 REPORTED loc=111 cat=SEARCH urgency=2
+[t=365] REQUEST 36 PENDING -> ASSIGNED robot=19
+[t=365] ROBOT 19 Available -> Travelling
+[t=365] ROBOT 18 RECHARGE battery=63
+[t=366] ROBOT 18 RECHARGE battery=71
+[t=367] ROBOT 19 MOVE 19 -> 105 battery=48
+[t=367] REQUEST 63 COMPLETED
+[t=367] ROBOT 5 Performing -> Returning
+[t=367] ROBOT 5 REROUTE new_cost=6
+[t=367] ROBOT 18 RECHARGE battery=79
+[t=368] ROBOT 5 MOVE 53 -> 103 battery=24
+[t=368] ROBOT 19 MOVE 105 -> 104 battery=47
+[t=368] ROBOT 18 RECHARGE battery=87
+[t=369] ROBOT 5 MOVE 103 -> 90 battery=22
+[t=369] ROBOT 5 MOVE 90 -> 89 battery=21
+[t=369] ROBOT 19 MOVE 104 -> 78 battery=45
+[t=369] ROBOT 19 MOVE 78 -> 110 battery=44
+[t=369] ROBOT 18 RECHARGE battery=95
+[t=370] ROBOT 5 MOVE 89 -> 88 battery=19
+[t=370] ROBOT 5 Returning -> Recharging
+[t=370] ROBOT 5 RECHARGE battery=27
+[t=370] ROBOT 18 RECHARGE battery=103
+[t=371] ROBOT 19 MOVE 110 -> 111 battery=40
+[t=371] ROBOT 5 RECHARGE battery=35
+[t=371] ROBOT 18 RECHARGE battery=111
+[t=371] REQUEST 36 ASSIGNED -> IN_PROGRESS
+[t=371] ROBOT 19 Travelling -> Performing
+[t=372] ROBOT 5 RECHARGE battery=43
+[t=372] ROBOT 18 RECHARGE battery=119
+[t=373] ROBOT 5 RECHARGE battery=51
+[t=373] ROBOT 18 RECHARGE battery=127
+[t=374] ROBOT 5 RECHARGE battery=59
+[t=374] ROBOT 18 RECHARGE battery=135
+[t=374] REQUEST 36 COMPLETED
+[t=374] ROBOT 19 Performing -> Returning
+[t=374] ROBOT 19 REROUTE new_cost=8
+[t=375] REQUEST 113 REPORTED loc=51 cat=MEDICAL urgency=5
+[t=375] REQUEST 113 PENDING -> ASSIGNED robot=21
+[t=375] ROBOT 21 Available -> Travelling
+[t=375] ROBOT 21 MOVE 104 -> 103 battery=50
+[t=375] ROBOT 21 MOVE 103 -> 53 battery=49
+[t=375] ROBOT 1 Available -> Returning
+[t=375] ROBOT 1 REROUTE new_cost=8
+[t=375] ROBOT 5 RECHARGE battery=67
+[t=375] ROBOT 18 RECHARGE battery=143
+[t=376] ROBOT 1 MOVE 66 -> 65 battery=34
+[t=376] ROBOT 5 RECHARGE battery=75
+[t=376] ROBOT 18 RECHARGE battery=151
+[t=377] ROBOT 21 MOVE 53 -> 52 battery=45
+[t=377] ROBOT 5 RECHARGE battery=83
+[t=377] ROBOT 18 RECHARGE battery=159
+[t=378] REQUEST 118 REPORTED loc=54 cat=FIRE urgency=4
+[t=378] REQUEST 118 PENDING -> ASSIGNED robot=2
+[t=378] ROBOT 2 Available -> Travelling
+[t=378] ROBOT 2 MOVE 103 -> 53 battery=57
+[t=378] ROBOT 2 MOVE 53 -> 54 battery=56
+[t=378] ROBOT 19 MOVE 111 -> 112 battery=24
+[t=378] ROBOT 21 MOVE 52 -> 51 battery=44
+[t=378] REQUEST 118 ASSIGNED -> IN_PROGRESS
+[t=378] ROBOT 2 Travelling -> Performing
+[t=378] ROBOT 5 RECHARGE battery=91
+[t=378] ROBOT 18 RECHARGE battery=160
+[t=378] ROBOT 18 Recharging -> Available
+[t=378] ROBOT 19 Returning -> Recharging
+[t=378] ROBOT 19 RECHARGE battery=32
+[t=378] REQUEST 113 ASSIGNED -> IN_PROGRESS
+[t=378] ROBOT 21 Travelling -> Performing
+[t=379] ROBOT 1 MOVE 65 -> 64 battery=28
+[t=379] ROBOT 1 Returning -> Recharging
+[t=379] ROBOT 1 RECHARGE battery=36
+[t=379] ROBOT 5 RECHARGE battery=99
+[t=379] ROBOT 19 RECHARGE battery=40
+[t=380] ROBOT 1 RECHARGE battery=44
+[t=380] ROBOT 5 RECHARGE battery=107
+[t=380] ROBOT 19 RECHARGE battery=48
+[t=381] ROBOT 1 RECHARGE battery=52
+[t=381] ROBOT 5 RECHARGE battery=115
+[t=381] ROBOT 19 RECHARGE battery=56
+[t=382] ROBOT 1 RECHARGE battery=60
+[t=382] ROBOT 5 RECHARGE battery=123
+[t=382] ROBOT 19 RECHARGE battery=64
+[t=383] ROBOT 1 RECHARGE battery=68
+[t=383] REQUEST 118 COMPLETED
+[t=383] ROBOT 2 Performing -> Available
+[t=383] ROBOT 5 RECHARGE battery=131
+[t=383] ROBOT 19 RECHARGE battery=72
+[t=383] REQUEST 113 COMPLETED
+[t=383] ROBOT 21 Performing -> Available
+[t=384] REQUEST 62 REPORTED loc=98 cat=FIRE urgency=2
+[t=384] REQUEST 62 PENDING -> ASSIGNED robot=7
+[t=384] ROBOT 7 Available -> Travelling
+[t=384] ROBOT 1 RECHARGE battery=76
+[t=384] ROBOT 2 Available -> Returning
+[t=384] ROBOT 2 REROUTE new_cost=7
+[t=384] ROBOT 5 RECHARGE battery=139
+[t=384] ROBOT 19 RECHARGE battery=80
+[t=385] EVENT ROBOT_ONLINE robot=18
+[t=385] ROBOT 2 MOVE 54 -> 53 battery=43
+[t=385] ROBOT 2 MOVE 53 -> 103 battery=42
+[t=385] ROBOT 7 MOVE 60 -> 111 battery=46
+[t=385] ROBOT 1 RECHARGE battery=84
+[t=385] ROBOT 5 RECHARGE battery=147
+[t=385] ROBOT 19 RECHARGE battery=88
+[t=386] ROBOT 2 MOVE 103 -> 90 battery=40
+[t=386] ROBOT 1 RECHARGE battery=92
+[t=386] ROBOT 5 RECHARGE battery=155
+[t=386] ROBOT 19 RECHARGE battery=96
+[t=387] ROBOT 2 MOVE 90 -> 89 battery=39
+[t=387] ROBOT 7 MOVE 111 -> 110 battery=42
+[t=387] ROBOT 1 RECHARGE battery=100
+[t=387] ROBOT 5 RECHARGE battery=163
+[t=387] ROBOT 19 RECHARGE battery=104
+[t=388] ROBOT 2 MOVE 89 -> 88 battery=37
+[t=388] ROBOT 1 RECHARGE battery=108
+[t=388] ROBOT 2 Returning -> Recharging
+[t=388] ROBOT 2 RECHARGE battery=45
+[t=388] ROBOT 5 RECHARGE battery=171
+[t=388] ROBOT 19 RECHARGE battery=112
+[t=389] ROBOT 7 MOVE 110 -> 109 battery=39
+[t=389] ROBOT 1 RECHARGE battery=116
+[t=389] ROBOT 2 RECHARGE battery=53
+[t=389] ROBOT 5 RECHARGE battery=179
+[t=389] ROBOT 19 RECHARGE battery=120
+[t=390] ROBOT 1 RECHARGE battery=124
+[t=390] ROBOT 2 RECHARGE battery=61
+[t=390] ROBOT 5 RECHARGE battery=180
+[t=390] ROBOT 5 Recharging -> Available
+[t=390] ROBOT 19 RECHARGE battery=128
+[t=391] REQUEST 2 REPORTED loc=32 cat=FIRE urgency=5
+[t=391] REQUEST 24 REPORTED loc=29 cat=SEARCH urgency=4
+[t=391] REQUEST 2 PENDING -> ASSIGNED robot=5
+[t=391] ROBOT 5 Available -> Travelling
+[t=391] REQUEST 24 PENDING -> ASSIGNED robot=24
+[t=391] ROBOT 24 Available -> Travelling
+[t=391] ROBOT 5 MOVE 88 -> 87 battery=179
+[t=391] ROBOT 5 MOVE 87 -> 81 battery=178
+[t=391] ROBOT 1 RECHARGE battery=132
+[t=391] ROBOT 2 RECHARGE battery=69
+[t=391] ROBOT 19 RECHARGE battery=136
+[t=392] ROBOT 1 RECHARGE battery=140
+[t=392] ROBOT 2 RECHARGE battery=77
+[t=392] ROBOT 19 RECHARGE battery=144
+[t=393] REQUEST 35 REPORTED loc=77 cat=SUPPLY urgency=3
+[t=393] REQUEST 127 REPORTED loc=37 cat=SUPPLY urgency=4
+[t=393] REQUEST 127 PENDING -> ASSIGNED robot=23
+[t=393] ROBOT 23 Available -> Travelling
+[t=393] REQUEST 35 PENDING -> ASSIGNED robot=8
+[t=393] ROBOT 8 Available -> Travelling
+[t=393] ROBOT 7 MOVE 109 -> 98 battery=31
+[t=393] ROBOT 1 RECHARGE battery=148
+[t=393] ROBOT 2 RECHARGE battery=85
+[t=393] REQUEST 62 ASSIGNED -> IN_PROGRESS
+[t=393] ROBOT 7 Travelling -> Performing
+[t=393] ROBOT 19 RECHARGE battery=152
+[t=394] REQUEST 106 REPORTED loc=15 cat=FIRE urgency=5
+[t=394] REQUEST 106 PENDING -> ASSIGNED robot=10
+[t=394] ROBOT 10 Available -> Travelling
+[t=394] ROBOT 10 MOVE 23 -> 24 battery=182
+[t=394] ROBOT 24 MOVE 27 -> 28 battery=76
+[t=394] ROBOT 1 RECHARGE battery=156
+[t=394] ROBOT 2 RECHARGE battery=93
+[t=394] ROBOT 19 RECHARGE battery=160
+[t=395] ROBOT 5 MOVE 81 -> 36 battery=170
+[t=395] ROBOT 8 MOVE 76 -> 77 battery=112
+[t=395] ROBOT 24 MOVE 28 -> 29 battery=73
+[t=395] ROBOT 1 RECHARGE battery=164
+[t=395] ROBOT 2 RECHARGE battery=101
+[t=395] REQUEST 35 ASSIGNED -> IN_PROGRESS
+[t=395] ROBOT 8 Travelling -> Performing
+[t=395] ROBOT 19 RECHARGE battery=168
+[t=395] REQUEST 24 ASSIGNED -> IN_PROGRESS
+[t=395] ROBOT 24 Travelling -> Performing
+[t=396] EVENT STATION_UP loc=56
+[t=396] REQUEST 12 REPORTED loc=40 cat=SEARCH urgency=3
+[t=396] REQUEST 12 PENDING -> ASSIGNED robot=15
+[t=396] ROBOT 15 Available -> Travelling
+[t=396] ROBOT 5 MOVE 36 -> 32 battery=169
+[t=396] ROBOT 1 RECHARGE battery=172
+[t=396] ROBOT 2 RECHARGE battery=109
+[t=396] REQUEST 2 ASSIGNED -> IN_PROGRESS
+[t=396] ROBOT 5 Travelling -> Performing
+[t=396] REQUEST 12 ASSIGNED -> IN_PROGRESS
+[t=396] ROBOT 15 Travelling -> Performing
+[t=396] ROBOT 19 RECHARGE battery=176
+[t=397] REQUEST 110 REPORTED loc=47 cat=FIRE urgency=4
+[t=397] REQUEST 110 PENDING -> ASSIGNED robot=22
+[t=397] ROBOT 22 Available -> Travelling
+[t=397] ROBOT 10 MOVE 24 -> 16 battery=176
+[t=397] ROBOT 23 MOVE 26 -> 37 battery=116
+[t=397] ROBOT 1 RECHARGE battery=180
+[t=397] ROBOT 1 Recharging -> Available
+[t=397] ROBOT 2 RECHARGE battery=117
+[t=397] REQUEST 35 COMPLETED
+[t=397] ROBOT 8 Performing -> Available
+[t=397] ROBOT 19 RECHARGE battery=180
+[t=397] ROBOT 19 Recharging -> Available
+[t=397] REQUEST 127 ASSIGNED -> IN_PROGRESS
+[t=397] ROBOT 23 Travelling -> Performing
+[t=398] ROBOT 2 RECHARGE battery=125
+[t=399] REQUEST 102 REPORTED loc=13 cat=FIRE urgency=1
+[t=399] REQUEST 102 PENDING -> ASSIGNED robot=17
+[t=399] ROBOT 17 Available -> Travelling
+[t=399] ROBOT 17 MOVE 66 -> 65 battery=82
+[t=399] ROBOT 22 MOVE 93 -> 53 battery=59
+[t=399] ROBOT 22 MOVE 53 -> 54 battery=58
+[t=399] ROBOT 2 RECHARGE battery=133
+[t=400] REQUEST 123 REPORTED loc=26 cat=SUPPLY urgency=2
+[t=400] REQUEST 124 REPORTED loc=86 cat=SEARCH urgency=5
+[t=400] REQUEST 124 PENDING -> ASSIGNED robot=4
+[t=400] ROBOT 4 Available -> Travelling
+[t=400] REQUEST 123 PENDING -> ASSIGNED robot=8
+[t=400] ROBOT 8 Available -> Travelling
+[t=400] ROBOT 10 MOVE 16 -> 15 battery=170
+[t=400] ROBOT 2 RECHARGE battery=141
+[t=400] REQUEST 62 COMPLETED
+[t=400] ROBOT 7 Performing -> Returning
+[t=400] ROBOT 7 REROUTE new_cost=12
+[t=400] REQUEST 106 ASSIGNED -> IN_PROGRESS
+[t=400] ROBOT 10 Travelling -> Performing
+[t=401] ROBOT 22 MOVE 54 -> 55 battery=55
+[t=401] ROBOT 2 RECHARGE battery=149
+[t=401] REQUEST 106 COMPLETED
+[t=401] ROBOT 10 Performing -> Available
+[t=401] REQUEST 12 COMPLETED
+[t=401] ROBOT 15 Performing -> Available
+[t=402] ROBOT 4 MOVE 85 -> 86 battery=153
+[t=402] ROBOT 7 MOVE 98 -> 97 battery=11
+[t=402] ROBOT 2 RECHARGE battery=157
+[t=402] REQUEST 124 ASSIGNED -> IN_PROGRESS
+[t=402] ROBOT 4 Travelling -> Performing
+[t=402] REQUEST 2 COMPLETED
+[t=402] ROBOT 5 Performing -> Available
+[t=402] REQUEST 127 COMPLETED
+[t=402] ROBOT 23 Performing -> Available
+[t=402] REQUEST 24 COMPLETED
+[t=402] ROBOT 24 Performing -> Available
+[t=403] ROBOT 8 MOVE 77 -> 25 battery=98
+[t=403] ROBOT 22 MOVE 55 -> 47 battery=50
+[t=403] ROBOT 2 RECHARGE battery=165
+[t=403] REQUEST 110 ASSIGNED -> IN_PROGRESS
+[t=403] ROBOT 22 Travelling -> Performing
+[t=404] ROBOT 17 MOVE 65 -> 95 battery=73
+[t=404] ROBOT 2 RECHARGE battery=173
+[t=405] ROBOT 2 RECHARGE battery=180
+[t=405] ROBOT 2 Recharging -> Available
+[t=405] REQUEST 124 COMPLETED
+[t=405] ROBOT 4 Performing -> Available
+[t=406] ROBOT 7 MOVE 97 -> 96 battery=3
+[t=406] ROBOT 8 MOVE 25 -> 26 battery=92
+[t=406] ROBOT 7 Returning -> Recharging
+[t=406] ROBOT 7 RECHARGE battery=11
+[t=406] REQUEST 123 ASSIGNED -> IN_PROGRESS
+[t=406] ROBOT 8 Travelling -> Performing
+[t=406] REQUEST 110 COMPLETED
+[t=406] ROBOT 22 Performing -> Available
+[t=407] ROBOT 17 MOVE 95 -> 12 battery=67
+[t=407] ROBOT 7 RECHARGE battery=19
+[t=407] REQUEST 123 COMPLETED
+[t=407] ROBOT 8 Performing -> Available
+[t=408] REQUEST 60 REPORTED loc=75 cat=SEARCH urgency=2
+[t=408] REQUEST 60 PENDING -> ASSIGNED robot=15
+[t=408] ROBOT 15 Available -> Travelling
+[t=408] ROBOT 17 MOVE 12 -> 13 battery=65
+[t=408] ROBOT 7 RECHARGE battery=27
+[t=408] REQUEST 102 ASSIGNED -> IN_PROGRESS
+[t=408] ROBOT 17 Travelling -> Performing
+[t=409] REQUEST 125 REPORTED loc=89 cat=MEDICAL urgency=5
+[t=409] REQUEST 125 PENDING -> ASSIGNED robot=21
+[t=409] ROBOT 21 Available -> Travelling
+[t=409] ROBOT 15 MOVE 40 -> 75 battery=67
+[t=409] ROBOT 21 MOVE 51 -> 52 battery=31
+[t=409] ROBOT 7 RECHARGE battery=35
+[t=409] REQUEST 60 ASSIGNED -> IN_PROGRESS
+[t=409] ROBOT 15 Travelling -> Performing
+[t=409] REQUEST 102 COMPLETED
+[t=409] ROBOT 17 Performing -> Available
+[t=410] REQUEST 111 REPORTED loc=44 cat=SUPPLY urgency=1
+[t=410] REQUEST 111 PENDING -> ASSIGNED robot=20
+[t=410] ROBOT 20 Available -> Travelling
+[t=410] ROBOT 7 RECHARGE battery=43
+[t=411] REQUEST 57 REPORTED loc=51 cat=MEDICAL urgency=2
+[t=411] REQUEST 89 REPORTED loc=102 cat=MEDICAL urgency=2
+[t=411] REQUEST 57 PENDING -> ASSIGNED robot=1
+[t=411] ROBOT 1 Available -> Travelling
+[t=411] REQUEST 89 PENDING -> ASSIGNED robot=6
+[t=411] ROBOT 6 Available -> Travelling
+[t=411] ROBOT 1 MOVE 64 -> 63 battery=178
+[t=411] ROBOT 21 MOVE 52 -> 53 battery=27
+[t=411] ROBOT 21 MOVE 53 -> 103 battery=26
+[t=411] ROBOT 7 RECHARGE battery=51
+[t=412] REQUEST 64 REPORTED loc=23 cat=SEARCH urgency=1
+[t=412] REQUEST 64 PENDING -> ASSIGNED robot=9
+[t=412] ROBOT 9 Available -> Travelling
+[t=412] ROBOT 1 MOVE 63 -> 62 battery=177
+[t=412] ROBOT 9 MOVE 24 -> 23 battery=71
+[t=412] ROBOT 21 MOVE 103 -> 90 battery=24
+[t=412] ROBOT 7 RECHARGE battery=59
+[t=412] REQUEST 64 ASSIGNED -> IN_PROGRESS
+[t=412] ROBOT 9 Travelling -> Performing
+[t=412] REQUEST 60 COMPLETED
+[t=412] ROBOT 15 Performing -> Available
+[t=413] ROBOT 21 MOVE 90 -> 89 battery=23
+[t=413] ROBOT 7 RECHARGE battery=67
+[t=413] REQUEST 64 COMPLETED
+[t=413] ROBOT 9 Performing -> Available
+[t=413] REQUEST 125 ASSIGNED -> IN_PROGRESS
+[t=413] ROBOT 21 Travelling -> Performing
+[t=414] ROBOT 1 MOVE 62 -> 34 battery=172
+[t=414] ROBOT 6 MOVE 100 -> 101 battery=129
+[t=414] ROBOT 6 MOVE 101 -> 102 battery=128
+[t=414] ROBOT 20 MOVE 42 -> 43 battery=127
+[t=414] REQUEST 89 ASSIGNED -> IN_PROGRESS
+[t=414] ROBOT 6 Travelling -> Performing
+[t=414] ROBOT 7 RECHARGE battery=75
+[t=415] ROBOT 7 RECHARGE battery=83
+[t=416] ROBOT 1 MOVE 34 -> 50 battery=168
+[t=416] ROBOT 20 MOVE 43 -> 44 battery=123
+[t=416] ROBOT 7 RECHARGE battery=91
+[t=416] REQUEST 111 ASSIGNED -> IN_PROGRESS
+[t=416] ROBOT 20 Travelling -> Performing
+[t=417] REQUEST 116 REPORTED loc=25 cat=SEARCH urgency=1
+[t=417] REQUEST 116 PENDING -> ASSIGNED robot=9
+[t=417] ROBOT 9 Available -> Travelling
+[t=417] ROBOT 1 MOVE 50 -> 51 battery=166
+[t=417] ROBOT 9 MOVE 23 -> 24 battery=66
+[t=417] REQUEST 57 ASSIGNED -> IN_PROGRESS
+[t=417] ROBOT 1 Travelling -> Performing
+[t=417] ROBOT 7 RECHARGE battery=99
+[t=417] REQUEST 125 COMPLETED
+[t=417] ROBOT 21 Performing -> Returning
+[t=417] ROBOT 21 REROUTE new_cost=2
+[t=418] ROBOT 9 MOVE 24 -> 25 battery=64
+[t=418] ROBOT 21 MOVE 89 -> 88 battery=11
+[t=418] ROBOT 7 RECHARGE battery=107
+[t=418] REQUEST 116 ASSIGNED -> IN_PROGRESS
+[t=418] ROBOT 9 Travelling -> Performing
+[t=418] ROBOT 21 Returning -> Recharging
+[t=418] ROBOT 21 RECHARGE battery=19
+[t=419] REQUEST 89 COMPLETED
+[t=419] ROBOT 6 Performing -> Available
+[t=419] ROBOT 7 RECHARGE battery=115
+[t=419] ROBOT 21 RECHARGE battery=27
+[t=420] ROBOT 7 RECHARGE battery=120
+[t=420] ROBOT 7 Recharging -> Available
+[t=420] ROBOT 21 RECHARGE battery=35
+[t=421] ROBOT 21 RECHARGE battery=43
+[t=422] REQUEST 111 COMPLETED
+[t=422] ROBOT 20 Performing -> Available
+[t=422] ROBOT 21 RECHARGE battery=51
+[t=423] REQUEST 57 COMPLETED
+[t=423] ROBOT 1 Performing -> Available
+[t=423] ROBOT 21 RECHARGE battery=59
+[t=424] REQUEST 116 COMPLETED
+[t=424] ROBOT 9 Performing -> Available
+[t=424] ROBOT 21 RECHARGE battery=67
+[t=425] ROBOT 21 RECHARGE battery=75
+[t=426] ROBOT 21 RECHARGE battery=83
+[t=427] ROBOT 21 RECHARGE battery=91
+[t=428] ROBOT 21 RECHARGE battery=99
+[t=429] ROBOT 21 RECHARGE battery=107
+[t=430] ROBOT 21 RECHARGE battery=115
+[t=431] EVENT BLOCK conn=192
+[t=431] ROBOT 21 RECHARGE battery=123
+[t=432] ROBOT 21 RECHARGE battery=131
+[t=433] ROBOT 21 RECHARGE battery=139
+[t=434] ROBOT 21 RECHARGE battery=147
+[t=435] ROBOT 21 RECHARGE battery=155
+[t=436] ROBOT 21 RECHARGE battery=160
+[t=436] ROBOT 21 Recharging -> Available
+[t=451] EVENT UNBLOCK conn=169
+[t=453] EVENT STATION_UP loc=88
+[t=457] ROBOT 17 Available -> Unavailable
+[t=457] EVENT ROBOT_OFFLINE robot=17
+[t=505] EVENT STATION_DOWN loc=80
+[t=506] EVENT SET_URGENCY req=112 urgency=5
+[t=517] EVENT BLOCK conn=214
+[t=559] EVENT UNBLOCK conn=170
+[t=576] EVENT ROBOT_ONLINE robot=8
