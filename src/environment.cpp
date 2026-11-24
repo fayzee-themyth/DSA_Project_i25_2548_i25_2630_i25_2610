@@ -29,12 +29,14 @@ void Environment::build()
     {
         int la = locIndexOf(convec[i].a);
         int lb = locIndexOf(convec[i].b);
-        if (la != -1) locvec[la].edges.push_back(convec[i].id);
-        if (lb != -1) locvec[lb].edges.push_back(convec[i].id);
+        if (la != -1)
+            locvec[la].edges.push_back(convec[i].id);
+        if (lb != -1)
+            locvec[lb].edges.push_back(convec[i].id);
     }
 }
 
-void Environment::distancesFrom(int srcId, DynArray<int>& dist, DynArray<int>& prev,
+void Environment::distancesFrom(int srcId, DynArray<int> &dist, DynArray<int> &prev,
                                 bool ignoreBlocks) const
 {
     int n = locvec.size();
@@ -45,7 +47,7 @@ void Environment::distancesFrom(int srcId, DynArray<int>& dist, DynArray<int>& p
     for (int id = 0; id <= n; id++)
     {
         dist.push_back(INF);
-        prev.push_back(-2);       // -2 = unreachable
+        prev.push_back(-2); // -2 = unreachable
         done.push_back(false);
     }
 
@@ -53,7 +55,7 @@ void Environment::distancesFrom(int srcId, DynArray<int>& dist, DynArray<int>& p
         return;
 
     dist[srcId] = 0;
-    prev[srcId] = -1;             // -1 = source
+    prev[srcId] = -1; // -1 = source
 
     for (int step = 0; step < n; step++)
     {
@@ -66,13 +68,13 @@ void Environment::distancesFrom(int srcId, DynArray<int>& dist, DynArray<int>& p
             break;
         done[u] = true;
 
-        const Location& lu = locvec[locIndexOf(u)];
+        const Location &lu = locvec[locIndexOf(u)];
         for (int k = 0; k < lu.edges.size(); k++)
         {
             int ci = connIndexOf(lu.edges[k]);
             if (ci == -1)
                 continue;
-            const Connection& c = convec[ci];
+            const Connection &c = convec[ci];
             if (c.blocked && !ignoreBlocks)
                 continue;
             int v = (c.a == u) ? c.b : c.a;
@@ -85,22 +87,18 @@ void Environment::distancesFrom(int srcId, DynArray<int>& dist, DynArray<int>& p
     }
 }
 
-int Environment::pathTo(int fromId, const DynArray<int>& prev, DynArray<int>& path) const
+int Environment::pathTo(int fromId, const DynArray<int> &prev, DynArray<int> &path) const
 {
     path = DynArray<int>();
     if (fromId < 0 || fromId >= prev.size() || prev[fromId] == -2)
         return -1;
 
-    // Walk back from fromId to the root, then reverse into travel order.
-    DynArray<int> reversed;
     int cur = fromId;
     while (cur != -1)
     {
-        reversed.push_back(cur);
+        path.push_back(cur);
         cur = prev[cur];
     }
-    for (int i = reversed.size() - 1; i >= 0; i--)
-        path.push_back(reversed[i]);
 
     int total = 0;
     for (int i = 0; i + 1 < path.size(); i++)
@@ -108,15 +106,18 @@ int Environment::pathTo(int fromId, const DynArray<int>& prev, DynArray<int>& pa
     return total;
 }
 
-int Environment::nearestChargerCost(const DynArray<int>& dist, bool onlyUp) const
+int Environment::nearestChargerCost(const DynArray<int> &dist, bool onlyUp) const
 {
     int best = -1;
     for (int i = 0; i < locvec.size(); i++)
     {
-        const Location& loc = locvec[i];
-        if (loc.type != CHARGING) continue;
-        if (onlyUp && !loc.stationUp) continue;
-        if (loc.id >= dist.size() || dist[loc.id] >= INF) continue;
+        const Location &loc = locvec[i];
+        if (loc.type != CHARGING)
+            continue;
+        if (onlyUp && !loc.stationUp)
+            continue;
+        if (loc.id >= dist.size() || dist[loc.id] >= INF)
+            continue;
         if (best == -1 || dist[loc.id] < best)
             best = dist[loc.id];
     }
@@ -128,7 +129,7 @@ int Environment::edgeCost(int locA, int locB) const
     int best = -1;
     for (int i = 0; i < convec.size(); i++)
     {
-        const Connection& c = convec[i];
+        const Connection &c = convec[i];
         bool match = (c.a == locA && c.b == locB) || (c.a == locB && c.b == locA);
         if (match && (best == -1 || c.cost < best))
             best = c.cost;
@@ -139,7 +140,8 @@ int Environment::edgeCost(int locA, int locB) const
 bool Environment::setBlocked(int connId, bool blocked)
 {
     int ci = connIndexOf(connId);
-    if (ci == -1) return false;
+    if (ci == -1)
+        return false;
     convec[ci].blocked = blocked;
     return true;
 }
@@ -147,7 +149,8 @@ bool Environment::setBlocked(int connId, bool blocked)
 bool Environment::setStationUp(int locId, bool up)
 {
     int li = locIndexOf(locId);
-    if (li == -1) return false;
+    if (li == -1)
+        return false;
     locvec[li].stationUp = up;
     return true;
 }

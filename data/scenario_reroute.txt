@@ -1,0 +1,28 @@
+SCENARIO reroute_demo
+PARAM max_steps 100
+PARAM speed 1
+PARAM battery_per_cost_unit 1
+PARAM battery_per_work_step 2
+PARAM recharge_per_step 5
+LOCATIONS 6
+1 Junction_1 JUNCTION
+2 Junction_2 JUNCTION
+3 Junction_3 JUNCTION
+4 Junction_4 JUNCTION
+5 Junction_5 JUNCTION
+6 Building_1 BUILDING
+CONNECTIONS 7
+1 1 2 5 OPEN
+2 2 3 5 OPEN
+3 3 4 5 OPEN
+4 4 5 5 OPEN
+5 5 6 5 OPEN
+6 1 6 40 OPEN
+7 3 6 30 OPEN
+ROBOTS 1
+1 1 GENERAL 200 200
+REQUESTS 1
+1 0 6 MEDICAL 5 3
+EVENTS 1
+6 BLOCK 3
+END

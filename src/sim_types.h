@@ -48,18 +48,21 @@ const char* stateName(int s);
 const char* failReasonName(int r);
 
 
-// Routes are NOT here: Simulation owns one Queue<int>* per robot.
+// Motion: per-robot movement/work state
+// Routes of robots are in  Simulation where it has one Queue<int>* per robot.
 struct Motion
 {
+    int state;           
     int nextLoc;          // destination of the edge being travelled; -1 = at a location
     int edgeRemaining;    // cost units left on the current edge
-    int lastLocLeft;      // location departed from -> offline snap-back target
+    int lastLocLeft;      
     int assignedRequest;  // request id; -1 = none
     int workRemaining;    // duration steps left while Performing
-    int targetCharger;    // charger location while Returning; -1 = none
+    int targetCharger;    // charger location while Returning/Recharging; -1 = none
 
     Motion()
     {
+        state = RS_AVAILABLE;
         nextLoc = -1;
         edgeRemaining = 0;
         lastLocLeft = -1;
