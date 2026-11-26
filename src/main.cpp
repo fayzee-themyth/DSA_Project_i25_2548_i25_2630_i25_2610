@@ -24,7 +24,7 @@ int main(int argc, char** argv)
 
     if (!loadScenario(path))
     {
-        cout << "ERROR: cannot open or load " << path << "\n";
+        cout << "ERROR: scenario rejected by the loader: " << path << " (see messages above)\n";
         return 1;
     }
     cout << "loaded: " << locvec.size() << " locations, " << convec.size()

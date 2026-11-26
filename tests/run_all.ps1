@@ -27,7 +27,7 @@ Chk "charging cycle" ((Get-Content log.txt -Raw) -match "RECHARGE battery=20")
 Chk "stress 140/140" ((.\rescue.exe data/scenario_stress.txt | Out-String) -match "requests completed\s*:\s*140")
 
 foreach ($n in "location","urgency","category","battery","eventtime") {
-  Chk "reject invalid_$n" ((.\rescue.exe "data/invalid_$n.txt" | Out-String) -match "INVALID|Line \d+")
+  Chk "reject invalid_$n" ((.\rescue.exe "data/invalid_$n.txt" 2>&1 | Out-String) -match "INVALID|Line \d+")
 }
 
 ""

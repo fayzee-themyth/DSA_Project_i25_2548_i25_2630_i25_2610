@@ -4,21 +4,17 @@
 #include <string>
 
 using namespace std;
-enum Capability {
-    CAP_GENERAL, 
-    CAP_MEDICAL,
-    CAP_FIRE,    
-    CAP_SUPPLY,  
-    CAP_SEARCH   
-};
+const int CAP_GENERAL = 0;
+const int CAP_MEDICAL = 1;
+const int CAP_FIRE    = 2;
+const int CAP_SUPPLY  = 3;
+const int CAP_SEARCH  = 4;
 
-enum Category {
-    CAT_GENERAL, 
-    CAT_MEDICAL, 
-    CAT_FIRE,    
-    CAT_SUPPLY,  
-    CAT_SEARCH   
-};
+const int CAT_GENERAL = 0;
+const int CAT_MEDICAL = 1;
+const int CAT_FIRE    = 2;
+const int CAT_SUPPLY  = 3;
+const int CAT_SEARCH  = 4;
 class Robot
 {
     int id;
@@ -26,8 +22,8 @@ class Robot
     int current_location;
     int battery_level;
     int max_level;
-    Category cat;
-    Capability cap;
+    int cat;
+    int cap;
     bool Available;
     bool Travelling;
     bool Performing;
@@ -39,12 +35,12 @@ class Robot
     Robot(int id,int str_loc,int batt,int max, int cat_num,int cap_num, bool Aval, bool Trav, bool Perf, bool Ret, bool Rec,bool unv);
     int getID();
     int getbatterlevel();
-    Category getCat();
-    Capability getCap();
+    int getCat();
+    int getCap();
     int getLocation();
     void moveTo(int); 
     int getMaxBattery();
-    bool canServe(Category); 
+    bool canServe(int); 
     bool isAvailable();  
     bool state (int); 
     bool canAfford(int); 

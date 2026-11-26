@@ -1,0 +1,26 @@
+[t=0] REQUEST 1 REPORTED loc=3 cat=MEDICAL urgency=3
+[t=0] REQUEST 1 PENDING -> ASSIGNED robot=1
+[t=0] ROBOT 1 Available -> Travelling
+[t=1] ROBOT 1 MOVE 2 -> 3 battery=98
+[t=1] REQUEST 1 ASSIGNED -> IN_PROGRESS
+[t=1] ROBOT 1 Travelling -> Performing
+[t=5] REQUEST 2 REPORTED loc=4 cat=SEARCH urgency=2
+[t=5] REQUEST 2 PENDING -> ASSIGNED robot=2
+[t=5] ROBOT 2 Available -> Travelling
+[t=5] REQUEST 1 COMPLETED
+[t=5] ROBOT 1 Performing -> Available
+[t=7] ROBOT 2 MOVE 5 -> 4 battery=97
+[t=7] REQUEST 2 ASSIGNED -> IN_PROGRESS
+[t=7] ROBOT 2 Travelling -> Performing
+[t=10] REQUEST 3 REPORTED loc=1 cat=FIRE urgency=4
+[t=10] REQUEST 2 COMPLETED
+[t=10] ROBOT 2 Performing -> Available
+[t=11] REQUEST 3 PENDING -> ASSIGNED robot=2
+[t=11] ROBOT 2 Available -> Travelling
+[t=14] ROBOT 2 MOVE 4 -> 3 battery=85
+[t=16] ROBOT 2 MOVE 3 -> 2 battery=83
+[t=21] ROBOT 2 MOVE 2 -> 1 battery=78
+[t=21] REQUEST 3 ASSIGNED -> IN_PROGRESS
+[t=21] ROBOT 2 Travelling -> Performing
+[t=22] REQUEST 3 COMPLETED
+[t=22] ROBOT 2 Performing -> Available

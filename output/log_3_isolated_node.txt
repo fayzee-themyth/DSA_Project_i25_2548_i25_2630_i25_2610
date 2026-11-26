@@ -1,0 +1,42 @@
+[t=0] REQUEST 1 REPORTED loc=6 cat=MEDICAL urgency=2
+[t=0] REQUEST 1 PENDING -> ASSIGNED robot=2
+[t=0] ROBOT 2 Available -> Travelling
+[t=5] REQUEST 2 REPORTED loc=2 cat=SUPPLY urgency=3
+[t=5] ROBOT 2 MOVE 5 -> 6 battery=94
+[t=5] REQUEST 1 ASSIGNED -> IN_PROGRESS
+[t=5] ROBOT 2 Travelling -> Performing
+[t=8] REQUEST 1 COMPLETED
+[t=8] ROBOT 2 Performing -> Available
+[t=9] REQUEST 2 PENDING -> ASSIGNED robot=2
+[t=9] ROBOT 2 Available -> Travelling
+[t=10] REQUEST 3 REPORTED loc=8 cat=FIRE urgency=5
+[t=14] ROBOT 2 MOVE 6 -> 5 battery=80
+[t=16] ROBOT 2 MOVE 5 -> 4 battery=78
+[t=20] REQUEST 4 REPORTED loc=1 cat=SEARCH urgency=1
+[t=21] ROBOT 2 MOVE 4 -> 3 battery=73
+[t=24] ROBOT 2 MOVE 3 -> 2 battery=70
+[t=24] REQUEST 2 ASSIGNED -> IN_PROGRESS
+[t=24] ROBOT 2 Travelling -> Performing
+[t=28] REQUEST 2 COMPLETED
+[t=28] ROBOT 2 Performing -> Available
+[t=29] REQUEST 4 PENDING -> ASSIGNED robot=2
+[t=29] ROBOT 2 Available -> Travelling
+[t=32] ROBOT 2 MOVE 2 -> 1 battery=56
+[t=32] REQUEST 4 ASSIGNED -> IN_PROGRESS
+[t=32] ROBOT 2 Travelling -> Performing
+[t=34] REQUEST 4 COMPLETED
+[t=34] ROBOT 2 Performing -> Available
+[t=50] EVENT UNBLOCK conn=7
+[t=50] REQUEST 3 PENDING -> ASSIGNED robot=2
+[t=50] ROBOT 2 Available -> Travelling
+[t=53] ROBOT 2 MOVE 1 -> 2 battery=46
+[t=56] ROBOT 2 MOVE 2 -> 3 battery=43
+[t=61] ROBOT 2 MOVE 3 -> 4 battery=38
+[t=63] ROBOT 2 MOVE 4 -> 5 battery=36
+[t=69] ROBOT 2 MOVE 5 -> 6 battery=30
+[t=71] ROBOT 2 MOVE 6 -> 7 battery=28
+[t=76] ROBOT 2 MOVE 7 -> 8 battery=23
+[t=76] REQUEST 3 ASSIGNED -> IN_PROGRESS
+[t=76] ROBOT 2 Travelling -> Performing
+[t=80] REQUEST 3 COMPLETED
+[t=80] ROBOT 2 Performing -> Returning

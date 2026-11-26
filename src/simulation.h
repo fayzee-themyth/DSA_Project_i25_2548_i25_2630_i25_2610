@@ -45,7 +45,7 @@ class Simulation
     void releaseRequest(int reqId, int robotId);
     void markFailed(int reqIndex, int reason);
     void sendToCharger(int robotIndex);
-    bool rebuildRoute(int robotIndex, int targetLoc);
+    bool rebuildRoute(int robotIndex, int targetLoc, bool logAsReroute = true);
     void setState(int robotIndex, int newState);
 
 public:

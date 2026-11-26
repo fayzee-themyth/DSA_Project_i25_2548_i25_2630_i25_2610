@@ -3,7 +3,7 @@ Data Structures Lab, Fall 2026 (DS/AI) — FAST NUCES Islamabad
 Team: Faseeh ur Rehman (i25_2548), Saqib Ehsaan (i25_2630), Muhammad Maaz (i25_2610)
 
 ## Build
-Requires g++ with C++11. No STL containers, no external libraries.
+Requires g++ with C++11. No STL containers, no enums, no external libraries.
 
     g++ -std=c++11 -Isrc src/*.cpp -o rescue
 
@@ -82,27 +82,32 @@ Everything else waits in PENDING. Requests unresolved at the end are **remaining
 
 **Movement:** `speed` = cost units per step. A robot finishes its current edge before
 reacting to a new block, then reroutes at the next location. No route ⇒ wait and release
-the request. Offline mid-edge ⇒ snap back to the last location left. Battery 0 ⇒ Unavailable.
+the request. Offline mid-edge ⇒ snap back to the last location left. Battery 0 ⇒ Unavailable
+(unless it reaches a working charging station on that step, in which case it recharges).
 
 **Charging:** after a job, battery < 20% of max ⇒ travel to the nearest working charger and
 recharge `recharge_per_step` per step. Station goes down mid-charge ⇒ stop and look again.
 
 **Termination:** `max_steps`, or earlier when no request is open and no future request/event remains.
 
-## Documented deviations
-- `Robot` exposes no `getState()` and no `Unavailable` state, so `Simulation` keeps an
-  authoritative state mirror in `Motion.state` and an `offline[]` flag, syncing the model
-  best-effort. Capability matching uses `sim_rules::capabilityMatches`.
+## Documented deviations & limitations
+- `Robot` exposes no `getState()`, so `Simulation` keeps an authoritative state mirror in
+  `Motion.state` and an `offline[]` flag, syncing the `Robot` model best-effort. Capability
+  matching uses `sim_rules::capabilityMatches`.
 - **Idle top-up (extension):** a robot rejected purely by the battery reserve, or idle below
   20%, goes to a charger. Without this the reserve can strand a robot permanently.
-- Loader uses `std::string`/`stringstream`; core data structures are hand-written.
-- Input validation is limited to structural parsing; line-numbered error reporting is not implemented.
+  `Simulation::setState` does not enforce a strict transition table, allowing `Available -> Returning`
+  for idle top-up trips.
+- Loader uses `std::string`/`stringstream` for text tokenising; all core data structures
+  (`DynArray`, `Queue`, `MinHeap`) are hand-written and all type/state codes are `const int`.
+- The loader reports syntactic and referential errors with line numbers and aborts;
+  `validate.cpp` then checks cross-record semantics before simulation begins.
 
 ## Layout
-    src/      dynarray.h queue.h minheap.h type.* loader.* robot.* request.*
-              environment.* sim_types.* sim_rules.* pending.* simlog.h
-              simulation.* main.cpp
+    src/      dynarray.h queue.h minheap.h type.* loader.* validate.* robot.*
+              request.* environment.* sim_types.* sim_rules.* pending.*
+              simlog.h simulation.* main.cpp
     tools/    gen_scenario.cpp
-    data/     scenario_provided.txt, scenario_reroute.txt, scenario_charging.txt, ...
-    tests/    scratch_*.cpp unit drivers
-    output/   log_provided.txt, stats_provided.txt
+    data/     scenario_provided.txt, scenario_1..5_*.txt, scenario_stress*.txt, ...
+    tests/    run_all.ps1, scratch_*.cpp, test_loader.cpp
+    output/   log_*.txt, stats_*.txt

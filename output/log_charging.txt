@@ -1,0 +1,25 @@
+[t=0] REQUEST 1 REPORTED loc=3 cat=MEDICAL urgency=5
+[t=0] REQUEST 1 PENDING -> ASSIGNED robot=1
+[t=0] ROBOT 1 Available -> Travelling
+[t=1] ROBOT 1 MOVE 1 -> 2 battery=11
+[t=3] ROBOT 1 MOVE 2 -> 3 battery=9
+[t=3] REQUEST 1 ASSIGNED -> IN_PROGRESS
+[t=3] ROBOT 1 Travelling -> Performing
+[t=5] REQUEST 1 COMPLETED
+[t=5] ROBOT 1 Performing -> Returning
+[t=7] ROBOT 1 MOVE 3 -> 2 battery=1
+[t=7] ROBOT 1 Returning -> Recharging
+[t=7] ROBOT 1 RECHARGE battery=6
+[t=8] ROBOT 1 RECHARGE battery=11
+[t=9] ROBOT 1 RECHARGE battery=16
+[t=10] ROBOT 1 RECHARGE battery=20
+[t=10] ROBOT 1 Recharging -> Available
+[t=30] REQUEST 2 REPORTED loc=4 cat=SEARCH urgency=3
+[t=30] REQUEST 2 PENDING -> ASSIGNED robot=1
+[t=30] ROBOT 1 Available -> Travelling
+[t=31] ROBOT 1 MOVE 2 -> 3 battery=18
+[t=33] ROBOT 1 MOVE 3 -> 4 battery=16
+[t=33] REQUEST 2 ASSIGNED -> IN_PROGRESS
+[t=33] ROBOT 1 Travelling -> Performing
+[t=35] REQUEST 2 COMPLETED
+[t=35] ROBOT 1 Performing -> Available

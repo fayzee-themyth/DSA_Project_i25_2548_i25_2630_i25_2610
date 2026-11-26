@@ -2,34 +2,32 @@
 #define REQUEST_H
 #include "robot.h"
 
-enum RequestState {
-    REQ_PENDING,
-    REQ_ASSIGNED,
-    REQ_IN_PROGRESS,
-    REQ_COMPLETED,
-    REQ_FAILED
-};
+const int REQ_PENDING     = 0;
+const int REQ_ASSIGNED    = 1;
+const int REQ_IN_PROGRESS = 2;
+const int REQ_COMPLETED   = 3;
+const int REQ_FAILED      = 4;
 
 class Request
 {
     int id;
     int location;            
-    Category cat;
+    int cat;
     int urgency;             
     int report_time;
     int duration;            
-    RequestState state;
+    int state;
     int assigned_robot;      
     public:
     Request();
     Request(int id, int loc, int cat_num, int urg, int rep_time, int dur);
     int getID();
     int getLocation();
-    Category getCat();
+    int getCat();
     int getUrgency();
     int getReportTime();
     int getDuration();
-    RequestState getState();
+    int getState();
     int getAssignedRobot();
     void setUrgency(int urg);       
     bool changeState(int newState);  

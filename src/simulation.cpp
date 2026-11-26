@@ -130,6 +130,7 @@ void Simulation::applyEvents()
         }
         else if (e.type == EV_ROBOT_OFFLINE)
         {
+            log.eventRobotOnline(e.arg1, false);
             int ri = e.arg1 - 1;
             if (ri >= 0 && ri < robvec.size())
             {
@@ -149,17 +150,16 @@ void Simulation::applyEvents()
                 offline[ri] = true;
                 setState(ri, RS_UNAVAILABLE);
             }
-            log.eventRobotOnline(e.arg1, false);
         }
         else if (e.type == EV_ROBOT_ONLINE)
         {
+            log.eventRobotOnline(e.arg1, true);
             int ri = e.arg1 - 1;
             if (ri >= 0 && ri < robvec.size())
             {
                 offline[ri] = false;
                 setState(ri, RS_AVAILABLE);
             }
-            log.eventRobotOnline(e.arg1, true);
         }
         eventCursor++;
     }
@@ -323,7 +323,7 @@ void Simulation::assignRequests()
 
 // Rebuild a route toward targetLoc. Search is rooted at the TARGET so that
 // following prev from the robot already gives travel order.
-bool Simulation::rebuildRoute(int ri, int targetLoc)
+bool Simulation::rebuildRoute(int ri, int targetLoc, bool logAsReroute)
 {
     env->distancesFrom(targetLoc, dist, prev);
     int cur = robvec[ri].getLocation();
@@ -336,7 +336,8 @@ bool Simulation::rebuildRoute(int ri, int targetLoc)
     }
     for (int p = 1; p < path.size(); p++)
         routes[ri]->enqueue(path[p]);
-    log.robotReroute(robvec[ri].getID(), dist[cur]);
+    if (logAsReroute)
+        log.robotReroute(robvec[ri].getID(), dist[cur]);
     return true;
 }
 
@@ -432,6 +433,10 @@ void Simulation::moveRobots()
 
                 if (robvec[i].getbatterlevel() == 0)
                 {
+                    int at = robvec[i].getLocation();
+                    bool canChargeHere = (at >= 1 && at <= locvec.size()
+                                          && locvec[at - 1].type == CHARGING
+                                          && locvec[at - 1].stationUp);
                     int tmp;
                     while (routes[i]->dequeue(tmp))
                     {
@@ -439,8 +444,16 @@ void Simulation::moveRobots()
                     if (m.assignedRequest != -1)
                         releaseRequest(m.assignedRequest, robvec[i].getID());
                     m.targetCharger = -1;
-                    offline[i] = true;
-                    setState(i, RS_UNAVAILABLE);
+                    if (canChargeHere)
+                    {
+                        m.targetCharger = at;
+                        setState(i, RS_RECHARGING);
+                    }
+                    else
+                    {
+                        offline[i] = true;
+                        setState(i, RS_UNAVAILABLE);
+                    }
                     break;
                 }
             }
@@ -579,7 +592,7 @@ void Simulation::sendToCharger(int ri)
     }
 
     setState(ri, RS_RETURNING);
-    rebuildRoute(ri, best);
+    rebuildRoute(ri, best, false);
 }
 
 //  shared helpers 

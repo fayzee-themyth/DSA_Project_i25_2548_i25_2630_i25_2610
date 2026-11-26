@@ -1,0 +1,22 @@
+loaded: 8 locations, 8 connections, 2 robots, 4 requests, 1 events
+validation: OK (8 locations, 8 connections, 2 robots, 4 requests, 1 events)
+
+===== FINAL STATISTICS =====
+steps run          : 81
+requests completed : 4
+failed F1/F2/F3    : 0 / 0 / 0
+remaining          : 0
+conflicts          : 1
+reassignments      : 0
+total distance     : 53
+battery consumed   : 87
+battery recharged  : 0
+avg response time  : 28.75
+max response time  : 70
+max time to assign : 40
+robot utilization  :
+  robot 1 busy 0/81 = 0
+  robot 2 busy 63/81 = 0.777778
+avg utilization    : 0.388889
+execution time     : 0 s
+log written to log.txt

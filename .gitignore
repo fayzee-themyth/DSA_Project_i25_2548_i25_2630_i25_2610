@@ -7,3 +7,4 @@ log_a.txt
 final_state.txt
 probe*.cpp
 build/
+tests/log_test.txt

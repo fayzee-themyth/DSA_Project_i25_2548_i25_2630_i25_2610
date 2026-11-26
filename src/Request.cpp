@@ -16,7 +16,7 @@ Request::Request(int id, int loc, int cat_num, int urg, int rep_time, int dur)
 {
     this->id = id;
     location = loc;
-    cat = (Category)cat_num;
+    cat = cat_num;
     urgency = urg;
     report_time = rep_time;
     duration = dur;
@@ -32,7 +32,7 @@ int Request::getLocation()
 {
     return location; 
 }
-Category Request::getCat() 
+int Request::getCat() 
 { 
     return cat; 
 }
@@ -48,7 +48,7 @@ int Request::getDuration()
 { 
     return duration; 
 }
-RequestState Request::getState() 
+int Request::getState() 
 { 
     return state; 
 }
@@ -69,7 +69,7 @@ void Request::setUrgency(int urg)
 // Completed and Failed are final
 bool Request::changeState(int newState)
 {
-    RequestState ns = (RequestState)newState;
+    int ns = newState;
     bool ok = false;
     if(state == REQ_PENDING)
     {
