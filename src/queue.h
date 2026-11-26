@@ -5,7 +5,7 @@ template <typename T>
 class Queue
 {
 private:
-    T* data;
+    T *data;
     int capacity;
     int front;
     int rear;
@@ -47,7 +47,7 @@ public:
         return true;
     }
 
-    bool dequeue(T& out)
+    bool dequeue(T &out)
     {
         if (isEmpty())
             return false;

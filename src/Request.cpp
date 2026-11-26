@@ -24,37 +24,37 @@ Request::Request(int id, int loc, int cat_num, int urg, int rep_time, int dur)
     assigned_robot = -1;
 }
 
-int Request::getID() 
+int Request::getID()
 {
-     return id;
+    return id;
 }
-int Request::getLocation() 
+int Request::getLocation()
 {
-    return location; 
+    return location;
 }
-int Request::getCat() 
-{ 
-    return cat; 
+int Request::getCat()
+{
+    return cat;
 }
-int Request::getUrgency() 
-{ 
-    return urgency; 
+int Request::getUrgency()
+{
+    return urgency;
 }
-int Request::getReportTime() 
-{ 
-    return report_time; 
+int Request::getReportTime()
+{
+    return report_time;
 }
-int Request::getDuration() 
-{ 
-    return duration; 
+int Request::getDuration()
+{
+    return duration;
 }
-int Request::getState() 
-{ 
-    return state; 
+int Request::getState()
+{
+    return state;
 }
-int Request::getAssignedRobot() 
-{ 
-    return assigned_robot; 
+int Request::getAssignedRobot()
+{
+    return assigned_robot;
 }
 
 void Request::setUrgency(int urg)
@@ -62,7 +62,7 @@ void Request::setUrgency(int urg)
     urgency = urg;
 }
 
-// legal moves:
+// legal moves are following:
 // Pending -> Assigned, Failed
 // Assigned -> In-progress, Pending, Failed
 // In-progress -> Completed, Pending, Failed
@@ -71,26 +71,31 @@ bool Request::changeState(int newState)
 {
     int ns = newState;
     bool ok = false;
-    if(state == REQ_PENDING)
+    if (state == REQ_PENDING)
     {
-        if(ns == REQ_ASSIGNED || ns == REQ_FAILED) ok = true;
+        if (ns == REQ_ASSIGNED || ns == REQ_FAILED)
+            ok = true;
     }
-    else if(state == REQ_ASSIGNED)
+    else if (state == REQ_ASSIGNED)
     {
-        if(ns == REQ_IN_PROGRESS || ns == REQ_PENDING || ns == REQ_FAILED) ok = true;
+        if (ns == REQ_IN_PROGRESS || ns == REQ_PENDING || ns == REQ_FAILED)
+            ok = true;
     }
-    else if(state == REQ_IN_PROGRESS)
+    else if (state == REQ_IN_PROGRESS)
     {
-        if(ns == REQ_COMPLETED || ns == REQ_PENDING || ns == REQ_FAILED) ok = true;
+        if (ns == REQ_COMPLETED || ns == REQ_PENDING || ns == REQ_FAILED)
+            ok = true;
     }
-    if(!ok) return false;
+    if (!ok)
+        return false;
     state = ns;
     return true;
 }
 
 bool Request::assign(int robotId)
 {
-    if(state != REQ_PENDING) return false;
+    if (state != REQ_PENDING)
+        return false;
     assigned_robot = robotId;
     state = REQ_ASSIGNED;
     return true;
@@ -98,7 +103,8 @@ bool Request::assign(int robotId)
 
 void Request::release()
 {
-    if(state != REQ_ASSIGNED && state != REQ_IN_PROGRESS) return;
+    if (state != REQ_ASSIGNED && state != REQ_IN_PROGRESS)
+        return;
     assigned_robot = -1;
     state = REQ_PENDING;
 }

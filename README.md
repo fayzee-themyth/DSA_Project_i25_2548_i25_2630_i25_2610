@@ -109,5 +109,5 @@ recharge `recharge_per_step` per step. Station goes down mid-charge ⇒ stop and
               simlog.h simulation.* main.cpp
     tools/    gen_scenario.cpp
     data/     scenario_provided.txt, scenario_1..5_*.txt, scenario_stress*.txt, ...
-    tests/    run_all.ps1, scratch_*.cpp, test_loader.cpp
-    output/   log_*.txt, stats_*.txt
+    tests/    run_all.ps1, scratch_env.cpp, scratch_pending.cpp, scratch_rules.cpp
+    output/   log_provided.txt, stats_provided.txt, log_stress.txt, stats_stress.txt

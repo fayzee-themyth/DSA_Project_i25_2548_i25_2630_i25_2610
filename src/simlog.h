@@ -5,15 +5,14 @@
 #include "sim_types.h"
 using namespace std;
 
-
 /*simlog.h it is a logging wrapper.
  Every line starts with [t=<step>]. Output goes to ONE stream:
  cout by default, or a file through setStream().
 */
 class SimLog
 {
-    ostream* out;   // address of the stream we write to
-    int step;       // current simulation time, printed on every line
+    ostream *out; // address of the stream we write to
+    int step;     // current simulation time, printed on every line
 
 public:
     SimLog()
@@ -22,11 +21,11 @@ public:
         step = 0;
     }
 
-    void setStream(ostream& s) { out = &s; }
+    void setStream(ostream &s) { out = &s; }
     void setStep(int t) { step = t; }
     void flush() { out->flush(); }
 
-    //  environmental / operational events 
+    //  environmental / operational events
     void eventBlock(int connId, bool blocked)
     {
         *out << "[t=" << step << "] EVENT "
@@ -54,8 +53,8 @@ public:
              << " robot=" << robotId << "\n";
     }
 
-    // ---------------- request lifecycle ----------------
-    void requestReported(int reqId, int locId, const char* catName, int urgency)
+    // request lifecycle
+    void requestReported(int reqId, int locId, const char *catName, int urgency)
     {
         *out << "[t=" << step << "] REQUEST " << reqId << " REPORTED loc=" << locId
              << " cat=" << catName << " urgency=" << urgency << "\n";
@@ -90,7 +89,7 @@ public:
              << " ASSIGNED -> PENDING released_by_robot=" << robotId << "\n";
     }
 
-    //  robot activity 
+    //  robot activity
     void robotState(int robotId, int oldState, int newState)
     {
         *out << "[t=" << step << "] ROBOT " << robotId << " "

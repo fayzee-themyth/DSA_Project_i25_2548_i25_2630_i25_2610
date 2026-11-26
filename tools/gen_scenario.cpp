@@ -9,11 +9,13 @@ using namespace std;
 static unsigned long long S = 88172645463325252ULL;
 static int rnd(int n)
 {
-    S ^= S << 13; S ^= S >> 7; S ^= S << 17;
+    S ^= S << 13;
+    S ^= S >> 7;
+    S ^= S << 17;
     return (int)(S % (unsigned long long)n);
 }
 
-int main(int argc, char** argv)
+int main(int argc, char **argv)
 {
     if (argc < 8)
     {
@@ -23,12 +25,20 @@ int main(int argc, char** argv)
     int L = atoi(argv[1]), C = atoi(argv[2]), R = atoi(argv[3]);
     int Q = atoi(argv[4]), T = atoi(argv[5]);
     S = 88172645463325252ULL + (unsigned long long)atoi(argv[6]) * 1000003ULL;
-    const char* outpath = argv[7];
+    const char *outpath = argv[7];
 
-    if (L < 4 || C < L - 1) { cout << "need loc>=4 and conn>=loc-1\n"; return 1; }
+    if (L < 4 || C < L - 1)
+    {
+        cout << "need loc>=4 and conn>=loc-1\n";
+        return 1;
+    }
 
     ofstream f(outpath);
-    if (!f) { cout << "cannot write " << outpath << "\n"; return 1; }
+    if (!f)
+    {
+        cout << "cannot write " << outpath << "\n";
+        return 1;
+    }
 
     f << "# generated scenario\nSCENARIO generated\n";
     f << "PARAM max_steps " << T << "\n";
@@ -37,12 +47,14 @@ int main(int argc, char** argv)
     f << "PARAM battery_per_work_step 2\n";
     f << "PARAM recharge_per_step 8\n";
 
-    const char* types[] = { "JUNCTION", "BUILDING", "HOSPITAL", "DEPOT", "COMMAND" };
+    const char *types[] = {"JUNCTION", "BUILDING", "HOSPITAL", "DEPOT", "COMMAND"};
     f << "LOCATIONS " << L << "\n";
     for (int i = 1; i <= L; i++)
     {
-        if (i % 8 == 0) f << i << " Charging_" << i << " CHARGING\n";
-        else            f << i << " Node_" << i << " " << types[i % 5] << "\n";
+        if (i % 8 == 0)
+            f << i << " Charging_" << i << " CHARGING\n";
+        else
+            f << i << " Node_" << i << " " << types[i % 5] << "\n";
     }
 
     // spanning chain guarantees connectivity; extras may be blocked
@@ -55,15 +67,16 @@ int main(int argc, char** argv)
     while (id <= C)
     {
         int a = 1 + rnd(L), b = 1 + rnd(L);
-        if (a == b) continue;
+        if (a == b)
+            continue;
         int cost = 1 + rnd(9);
-        const char* st = (rnd(100) < 8) ? "BLOCKED" : "OPEN";
+        const char *st = (rnd(100) < 8) ? "BLOCKED" : "OPEN";
         f << id << " " << a << " " << b << " " << cost << " " << st << "\n";
         id++;
     }
     int extraCount = C - extraStart + 1;
 
-    const char* caps[] = { "MEDICAL", "FIRE", "SUPPLY", "SEARCH", "GENERAL" };
+    const char *caps[] = {"MEDICAL", "FIRE", "SUPPLY", "SEARCH", "GENERAL"};
     f << "ROBOTS " << R << "\n";
     for (int i = 1; i <= R; i++)
     {
@@ -73,7 +86,7 @@ int main(int argc, char** argv)
           << " " << mx << " " << ini << "\n";
     }
 
-    const char* cats[] = { "MEDICAL", "FIRE", "SUPPLY", "SEARCH" };
+    const char *cats[] = {"MEDICAL", "FIRE", "SUPPLY", "SEARCH"};
     f << "REQUESTS " << Q << "\n";
     for (int i = 1; i <= Q; i++)
     {
@@ -96,7 +109,8 @@ int main(int argc, char** argv)
         else if (kind == 2 || kind == 3)
         {
             int loc = 8 * (1 + rnd(L / 8 > 0 ? L / 8 : 1));
-            if (loc > L) loc = L;
+            if (loc > L)
+                loc = L;
             f << t << (kind == 2 ? " STATION_DOWN " : " STATION_UP ") << loc << "\n";
         }
         else if (kind == 4)

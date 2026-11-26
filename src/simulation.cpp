@@ -92,7 +92,7 @@ void Simulation::setState(int ri, int newState)
     log.robotState(robvec[ri].getID(), old, newState);
 }
 
-//  phase 1: events 
+//  phase 1: events
 void Simulation::applyEvents()
 {
     while (eventCursor < Eventvec.size() && Eventvec[eventCursor].time <= time)
@@ -217,7 +217,7 @@ void Simulation::admitRequests()
     }
 }
 
-//  phase 3: assignment 
+//  phase 3: assignment
 void Simulation::assignRequests()
 {
     bool anyAvailable = false;
@@ -358,7 +358,6 @@ void Simulation::moveRobots()
 
         int target = toRequest ? reqvec[m.assignedRequest - 1].getLocation() : m.targetCharger;
 
-
         if (m.nextLoc == -1 && routes[i]->isEmpty() && robvec[i].getLocation() != target)
         {
             if (!rebuildRoute(i, target))
@@ -434,9 +433,7 @@ void Simulation::moveRobots()
                 if (robvec[i].getbatterlevel() == 0)
                 {
                     int at = robvec[i].getLocation();
-                    bool canChargeHere = (at >= 1 && at <= locvec.size()
-                                          && locvec[at - 1].type == CHARGING
-                                          && locvec[at - 1].stationUp);
+                    bool canChargeHere = (at >= 1 && at <= locvec.size() && locvec[at - 1].type == CHARGING && locvec[at - 1].stationUp);
                     int tmp;
                     while (routes[i]->dequeue(tmp))
                     {
@@ -461,7 +458,7 @@ void Simulation::moveRobots()
     }
 }
 
-//  phase 5: work, completion, charging 
+//  phase 5: work, completion, charging
 void Simulation::workAndRecharge()
 {
     for (int i = 0; i < robvec.size(); i++)
@@ -595,7 +592,7 @@ void Simulation::sendToCharger(int ri)
     rebuildRoute(ri, best, false);
 }
 
-//  shared helpers 
+//  shared helpers
 void Simulation::releaseRequest(int reqId, int robotId)
 {
     int ri = reqId - 1, bj = robotId - 1;
@@ -633,7 +630,7 @@ void Simulation::markFailed(int reqIndex, int reason)
     pending.remove(reqvec[reqIndex].getID());
 }
 
-//  driving 
+//  driving
 void Simulation::step()
 {
     log.setStep(time);
@@ -673,7 +670,7 @@ void Simulation::runAll()
     log.flush();
 }
 
-//  reporting 
+//  reporting
 void Simulation::printSummary()
 {
     int remaining = 0;

@@ -3,7 +3,7 @@
 #include <iostream>
 using namespace std;
 
-void checkInt(const char* name, int got, int expected)
+void checkInt(const char *name, int got, int expected)
 {
     cout << name << " = " << got << " (expected " << expected << ")  "
          << (got == expected ? "ok" : "FAIL") << "\n";
@@ -11,7 +11,11 @@ void checkInt(const char* name, int got, int expected)
 
 int main()
 {
-    if (!loadScenario("data/scenario_provided.txt")) { cout << "LOAD FAILED\n"; return 1; }
+    if (!loadScenario("data/scenario_provided.txt"))
+    {
+        cout << "LOAD FAILED\n";
+        return 1;
+    }
     Environment env;
     env.build();
 
@@ -28,7 +32,8 @@ int main()
 
     int cost = env.pathTo(1, prev, path);
     cout << "path: ";
-    for (int i = 0; i < path.size(); i++) cout << path[i] << " ";
+    for (int i = 0; i < path.size(); i++)
+        cout << path[i] << " ";
     cout << "\n";
     checkInt("path cost", cost, 16);
     checkInt("path[0] = robot loc", path[0], 1);

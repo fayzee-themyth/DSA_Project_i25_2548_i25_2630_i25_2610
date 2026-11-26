@@ -22,39 +22,51 @@ bool eventparser(ifstream &file, int num);
 const int JUNCTION = 0;
 const int BUILDING = 1;
 const int HOSPITAL = 2;
-const int DEPOT    = 3;
+const int DEPOT = 3;
 const int CHARGING = 4;
-const int COMMAND  = 5;
+const int COMMAND = 5;
 
 //  event types
-const int EV_BLOCK         = 0;
-const int EV_UNBLOCK       = 1;
-const int EV_STATION_DOWN  = 2;
-const int EV_STATION_UP    = 3;
-const int EV_SET_URGENCY   = 4;
+const int EV_BLOCK = 0;
+const int EV_UNBLOCK = 1;
+const int EV_STATION_DOWN = 2;
+const int EV_STATION_UP = 3;
+const int EV_SET_URGENCY = 4;
 const int EV_ROBOT_OFFLINE = 5;
-const int EV_ROBOT_ONLINE  = 6;
+const int EV_ROBOT_ONLINE = 6;
 
 struct Event
 {
     int time;
-    int type;      // one of the EV_ values above
-    int arg1;      // connection / location / request / robot id
-    int arg2;      // new urgency for SET_URGENCY, else -1
+    int type; // one of the EV_ values above
+    int arg1; // connection / location / request / robot id
+    int arg2; // new urgency for SET_URGENCY, else -1
 
-    Event() { time = 0; type = EV_BLOCK; arg1 = -1; arg2 = -1; }
-    Event(int t, int ty, int a1, int a2) { time = t; type = ty; arg1 = a1; arg2 = a2; }
+    Event()
+    {
+        time = 0;
+        type = EV_BLOCK;
+        arg1 = -1;
+        arg2 = -1;
+    }
+    Event(int t, int ty, int a1, int a2)
+    {
+        time = t;
+        type = ty;
+        arg1 = a1;
+        arg2 = a2;
+    }
 };
 
-// global scenario data 
-struct Location;      // full definition in environment.h
+// global scenario data
+struct Location; // full definition in environment.h
 struct Connection;
 
-extern DynArray<Location>   locvec;
+extern DynArray<Location> locvec;
 extern DynArray<Connection> convec;
-extern DynArray<Robot>      robvec;
-extern DynArray<Request>    reqvec;
-extern DynArray<Event>      Eventvec;
+extern DynArray<Robot> robvec;
+extern DynArray<Request> reqvec;
+extern DynArray<Event> Eventvec;
 
 extern int max_steps;
 extern int speed;

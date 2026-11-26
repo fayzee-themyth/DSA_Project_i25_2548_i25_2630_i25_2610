@@ -12,20 +12,20 @@
 class Pending
 {
     MinHeap<PendingKey> heap;
-    DynArray<PendingKey> deferred;   
+    DynArray<PendingKey> deferred;
 
-    void drain(DynArray<PendingKey>& out);
-    void refill(DynArray<PendingKey>& keys);
+    void drain(DynArray<PendingKey> &out);
+    void refill(DynArray<PendingKey> &keys);
 
 public:
     void push(int reqId, int urgency, int reportTime);
-    bool pop(PendingKey& out);       
-    void defer(PendingKey k);      
-    void requeueDeferred();      
+    bool pop(PendingKey &out);
+    void defer(PendingKey k);
+    void requeueDeferred();
     void onUrgencyChanged(int reqId, int newUrgency);
     void remove(int reqId);
     bool isEmpty();
-    int  size();
+    int size();
 };
 
 #endif

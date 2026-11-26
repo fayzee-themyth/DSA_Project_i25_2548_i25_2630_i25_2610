@@ -16,10 +16,14 @@ static void usage()
          << "  rescue <scenario> step       interactive: one time step at a time\n";
 }
 
-int main(int argc, char** argv)
+int main(int argc, char **argv)
 {
-    if (argc < 2) { usage(); return 1; }
-    const char* path = argv[1];
+    if (argc < 2)
+    {
+        usage();
+        return 1;
+    }
+    const char *path = argv[1];
     string mode = (argc > 2) ? argv[2] : "run";
 
     if (!loadScenario(path))
@@ -31,7 +35,7 @@ int main(int argc, char** argv)
          << " connections, " << robvec.size() << " robots, "
          << reqvec.size() << " requests, " << Eventvec.size() << " events\n";
 
-        if (!validateScenario())
+    if (!validateScenario())
     {
         cout << "ERROR: scenario is invalid, aborting\n";
         return 1;
@@ -46,7 +50,8 @@ int main(int argc, char** argv)
     }
 
     ofstream out("log.txt");
-    if (out) sim.setStream(out);
+    if (out)
+        sim.setStream(out);
 
     clock_t t0 = clock();
 
@@ -57,15 +62,28 @@ int main(int argc, char** argv)
         while (true)
         {
             cout << "t=" << sim.getTime() << "> ";
-            if (!getline(cin, cmd)) break;
-            if (cmd == "x") break;
-            else if (cmd == "r") sim.printRobots();
-            else if (cmd == "q") sim.printRequests();
-            else if (cmd == "e") sim.printEnvironment();
-            else if (cmd == "a") { sim.runAll(); cout << "finished at t=" << sim.getTime() << "\n"; }
+            if (!getline(cin, cmd))
+                break;
+            if (cmd == "x")
+                break;
+            else if (cmd == "r")
+                sim.printRobots();
+            else if (cmd == "q")
+                sim.printRequests();
+            else if (cmd == "e")
+                sim.printEnvironment();
+            else if (cmd == "a")
+            {
+                sim.runAll();
+                cout << "finished at t=" << sim.getTime() << "\n";
+            }
             else
             {
-                if (sim.isFinished()) { cout << "simulation already finished\n"; continue; }
+                if (sim.isFinished())
+                {
+                    cout << "simulation already finished\n";
+                    continue;
+                }
                 sim.step();
                 cout << "step done, now t=" << sim.getTime() << "\n";
             }
@@ -77,7 +95,11 @@ int main(int argc, char** argv)
     }
 
     double secs = (double)(clock() - t0) / CLOCKS_PER_SEC;
-    if (out) { out.flush(); out.close(); }
+    if (out)
+    {
+        out.flush();
+        out.close();
+    }
 
     sim.printSummary();
     cout << "execution time     : " << secs << " s\n";
